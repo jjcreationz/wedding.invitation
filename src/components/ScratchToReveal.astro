@@ -1,3 +1,4 @@
+
 ---
 interface Props {
   weddingDate: string;
@@ -7,6 +8,20 @@ interface Props {
 }
 
 const { weddingDate, formattedDate, venue, address } = Astro.props;
+
+// Automatically get the wedding date using India Standard Time
+const weddingDateObject = new Date(weddingDate);
+
+const dayNumber = new Intl.DateTimeFormat('en-IN', {
+  day: '2-digit',
+  timeZone: 'Asia/Kolkata'
+}).format(weddingDateObject);
+
+const monthYear = new Intl.DateTimeFormat('en-IN', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Asia/Kolkata'
+}).format(weddingDateObject);
 ---
 
 <section id="scratch-reveal-section" class="scratch-section-fullbleed reveal-on-scroll">
@@ -19,7 +34,7 @@ const { weddingDate, formattedDate, venue, address } = Astro.props;
     </defs>
   </svg>
 
-  <!-- Dedicated Lavender 4-Corner Artwork Layer with Inverted Floral Composition -->
+  <!-- Dedicated Lavender 4-Corner Artwork Layer -->
   <div class="lavender-section-decor decor-comp-scratch" aria-hidden="true">
     <div class="lavender-corner-item lavender-corner-tl"></div>
     <div class="lavender-corner-item lavender-corner-tr"></div>
@@ -31,6 +46,7 @@ const { weddingDate, formattedDate, venue, address } = Astro.props;
   <div class="invitation-page-border" aria-hidden="true">
     <div class="invitation-page-inner-border"></div>
   </div>
+
   <div class="invitation-corner-ornaments" aria-hidden="true">
     <span class="corner-ornament corner-top-left">❦</span>
     <span class="corner-ornament corner-top-right">❦</span>
@@ -53,35 +69,35 @@ const { weddingDate, formattedDate, venue, address } = Astro.props;
   </div>
 
   <div class="scratch-card-wrapper">
-    <!-- Paper Confetti Celebration Canvas (One-time burst upon reveal) -->
+    <!-- Paper Confetti Celebration Canvas -->
     <canvas id="scratch-confetti-canvas" class="scratch-confetti-canvas" aria-hidden="true"></canvas>
 
-    <!-- Responsive Heart-shaped Card Container (Luxury Lavender Silk Finish) -->
+    <!-- Responsive Heart-shaped Card Container -->
     <div id="scratch-card-container" class="scratch-card-container" data-revealed="false">
-      
-      <!-- 1. UNDERNEATH: Revealed Heart Card -->
+
+      <!-- 1. Revealed Heart Card -->
       <div class="scratch-underneath-card" aria-live="polite">
         <div class="scratch-heart-shape">
           <div class="scratch-inner-typography">
             <span class="scratch-tagline">SAVE THE DATE</span>
+
             <div class="scratch-date-highlight">
-              <span class="scratch-day-num">29</span>
-              <span class="scratch-month-year">December 2026</span>
+              <span class="scratch-day-num">{dayNumber}</span>
+              <span class="scratch-month-year">{monthYear}</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 2. TOP: HTML5 Canvas Scratch Coating (Luxury Lavender Silk Surface) -->
-      <canvas 
-        id="scratch-canvas" 
+      <!-- 2. HTML5 Canvas Scratch Coating -->
+      <canvas
+        id="scratch-canvas"
         class="scratch-canvas-overlay"
         aria-label="Interactive scratchable lavender silk heart surface"
       ></canvas>
 
-      <!-- 3. Subtle Silk Sheen Across Unopened Heart Surface -->
+      <!-- 3. Subtle Silk Sheen -->
       <div class="scratch-silk-sheen scratch-foil-shimmer" aria-hidden="true"></div>
     </div>
-
   </div>
 </section>
