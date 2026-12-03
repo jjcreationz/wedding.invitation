@@ -1,9 +1,9 @@
+
 ---
 import InvitationLayout from '../layouts/InvitationLayout.astro';
 import InvitationCover from '../components/InvitationCover.astro';
 import ScratchToReveal from '../components/ScratchToReveal.astro';
 import Countdown from '../components/Countdown.astro';
-import WeddingSchedule from '../components/WeddingSchedule.astro';
 import EventSchedule from '../components/EventSchedule.astro';
 import PhotoGallery from '../components/PhotoGallery.astro';
 import ClosingSection from '../components/ClosingSection.astro';
@@ -11,18 +11,17 @@ import MusicPlayer from '../components/MusicPlayer.astro';
 import RibbonOpeningExperience from '../components/RibbonOpeningExperience.astro';
 import weddingData from '../data/wedding.json';
 
-const pageTitle = `${weddingData.couple.groom.firstName} & ${weddingData.couple.bride.firstName} Wedding Invitation`;
-const pageDescription = `Join us in celebrating the wedding of ${weddingData.couple.groom.fullName} and ${weddingData.couple.bride.fullName}.`;
+const pageTitle = `${weddingData.couple.bride.firstName} & ${weddingData.couple.groom.firstName} Wedding Invitation`;
+const pageDescription = `Join us in celebrating the wedding of ${weddingData.couple.bride.fullName} and ${weddingData.couple.groom.fullName}.`;
 ---
 
 <InvitationLayout title={pageTitle} description={pageDescription}>
-  <!-- Interactive Luxury Lavender Ribbon Opening Experience -->
   <RibbonOpeningExperience />
 
-  <!-- MAIN CONTINUOUS WEDDING INVITATION WEBSITE -->
   <main id="wedding-site" class="wedding-site">
     <div class="invitation-shell">
-      <!-- Section 1: Main Wedding Invitation Hero (Full Viewport) -->
+
+      <!-- Section 1: Main Wedding Invitation Hero -->
       <InvitationCover
         brideName={weddingData.couple.bride.fullName}
         groomName={weddingData.couple.groom.fullName}
@@ -31,7 +30,7 @@ const pageDescription = `Join us in celebrating the wedding of ${weddingData.cou
         destination={weddingData.destination}
       />
 
-      <!-- Section 2: Heart-Shaped Scratch to Reveal Wedding Date & Save-the-Date (Full Viewport) -->
+      <!-- Section 2: Wedding Date & Save-the-Date -->
       <ScratchToReveal
         weddingDate={weddingData.weddingDate}
         formattedDate={weddingData.formattedDate}
@@ -42,20 +41,18 @@ const pageDescription = `Join us in celebrating the wedding of ${weddingData.cou
       <!-- Section 3: Live Wedding Countdown -->
       <Countdown weddingDate={weddingData.weddingDate} />
 
-      <!-- Section 4: NEW Dedicated Wedding Schedule Page -->
-      <WeddingSchedule />
-
-      <!-- Section 5: Confirmed Ceremony & Reception Event Details -->
+      <!-- Section 4: Ceremony & Reception Details -->
       <EventSchedule events={weddingData.events} />
 
-      <!-- Section 5: Editorial Photo Gallery -->
+      <!-- Section 5: Photo Gallery -->
       <PhotoGallery gallery={weddingData.gallery} />
 
-      <!-- Section 6: Scenic Closing Garden Illustration -->
+      <!-- Section 6: Closing Section -->
       <ClosingSection closing={weddingData.closing} monogram={weddingData.monogram} />
+
     </div>
 
-    <!-- Section 7: Bottom-Center Floating Music Player -->
+    <!-- Floating Music Player -->
     <MusicPlayer music={weddingData.music} />
   </main>
 </InvitationLayout>
