@@ -1,3 +1,4 @@
+
 ---
 interface Props {
   brideName: string;
@@ -11,13 +12,13 @@ const { brideName, groomName, welcomeMessage, formattedDate, destination } = Ast
 ---
 
 <section id="invitation-cover" class="invitation-page-fullbleed">
-  <!-- Mobile-Only Exact Supplied Reference Visual -->
+  <!-- Mobile-Only Supplied Reference Visual -->
   <div class="mobile-supplied-cover-wrap" aria-hidden="true">
-    <img 
-      src="/wedding.invitation/assets/decorations/supplied-invitation-full.jpg" 
-      alt="Jony & Sunny Wedding Invitation" 
-      class="mobile-supplied-cover-img" 
-      width="768" 
+    <img
+      src="/wedding.invitation/assets/decorations/supplied-invitation-full.jpg"
+      alt="Neelima and Jedidiah Wedding Invitation"
+      class="mobile-supplied-cover-img"
+      width="768"
       height="1024"
       decoding="async"
       fetchpriority="high"
@@ -32,7 +33,7 @@ const { brideName, groomName, welcomeMessage, formattedDate, destination } = Ast
     <div class="lavender-corner-item lavender-corner-br"></div>
   </div>
 
-  <!-- Floral Background Artwork Layer (Option 1 & 2) -->
+  <!-- Floral Background Artwork Layer -->
   <div class="invitation-floral-art-layer" aria-hidden="true"></div>
 
   <!-- Perimeter Luxury Double Border Inset -->
@@ -48,46 +49,57 @@ const { brideName, groomName, welcomeMessage, formattedDate, destination } = Ast
     <span class="corner-ornament corner-bottom-right">❦</span>
   </div>
 
-  <!-- Invitation Main Body Covering the Full Viewport -->
+  <!-- Invitation Main Body -->
   <div class="invitation-full-container">
-    <!-- Top Header Group: Monogram Crest + Introductory Welcome -->
+
+    <!-- Top Header Group: Monogram Crest + Welcome -->
     <div class="invitation-header-block">
       <div class="invitation-crest-emblem">
-        <img 
-          src="/wedding.invitation/assets/decorations/wedding-logo-crest.png" 
-          alt="J&S Royal Wedding Monogram Crest" 
+        <img
+          src="/wedding.invitation/assets/decorations/wedding-logo-crest.png"
+          alt="Neelima and Jedidiah Wedding Monogram Crest"
           class="invitation-logo-img"
           width="208"
           height="208"
           decoding="async"
         />
       </div>
-      <p class="invitation-lead-text cover-intro-lead">{welcomeMessage}</p>
+
+      <p class="invitation-lead-text cover-intro-lead">
+        {welcomeMessage}
+      </p>
     </div>
 
-    <!-- Centerpiece: Couple Names Display -->
+    <!-- Centerpiece: Neelima First, Jedidiah Second -->
     <div class="invitation-couple-block cover-couple-names">
-      <h1 class="invitation-groom-name cover-groom-name">{groomName}</h1>
+      <h1 class="invitation-bride-name cover-bride-name">
+        {brideName}
+      </h1>
+
       <span class="invitation-ampersand cover-ampersand">&</span>
-      <h1 class="invitation-bride-name cover-bride-name">{brideName}</h1>
+
+      <h1 class="invitation-groom-name cover-groom-name">
+        {groomName}
+      </h1>
     </div>
 
-    <!-- Sacred Scripture & Blessing Block -->
+    <!-- Sacred Scripture & Blessing -->
     <div class="invitation-blessing-block">
       <div class="botanical-divider hero-divider">
         <span class="botanical-divider-icon">❦</span>
       </div>
+
       <p class="invitation-sub-lead">
         “For of him, and through him, and to him, are all things: to whom be glory for ever. Amen.”
         <span class="invitation-verse-citation">— Romans 11:36</span>
       </p>
     </div>
 
-    <!-- Refined Interactive Scroll-Down Indicator -->
-    <a 
-      href="#scratch-reveal-section" 
-      id="hero-scroll-btn" 
-      class="invitation-scroll-prompt" 
+    <!-- Scroll-Down Indicator -->
+    <a
+      href="#scratch-reveal-section"
+      id="hero-scroll-btn"
+      class="invitation-scroll-prompt"
       role="button"
       aria-label="Scroll to explore the wedding invitation"
     >
@@ -95,21 +107,29 @@ const { brideName, groomName, welcomeMessage, formattedDate, destination } = Ast
       <span class="invitation-scroll-label">SCROLL TO EXPLORE</span>
       <span class="invitation-scroll-line" aria-hidden="true"></span>
     </a>
+
   </div>
 </section>
 
 <script>
   // Smooth scroll handler for the hero scroll-down button
   const scrollBtn = document.getElementById('hero-scroll-btn');
+
   if (scrollBtn) {
     const onScrollToScratch = (e: Event) => {
       e.preventDefault();
       e.stopPropagation();
+
       const target = document.getElementById('scratch-reveal-section');
+
       if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
       }
     };
+
     scrollBtn.addEventListener('click', onScrollToScratch);
   }
 </script>
