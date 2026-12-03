@@ -2,19 +2,19 @@
 {
   "slug": "neelima-and-jedidiah",
   "couple": {
-    "groom": {
-      "firstName": "Jedidiah",
-      "fullName": "Jedidiah",
-      "title": "The Groom",
-      "bio": "Son of their loving families",
-      "photo": "/wedding.invitation/assets/couple/groom-navy-sherwani.jpg"
-    },
     "bride": {
       "firstName": "Neelima",
       "fullName": "Neelima",
       "title": "The Bride",
       "bio": "Daughter of their loving families",
       "photo": "/wedding.invitation/assets/couple/bride-lavender-gown.jpg"
+    },
+    "groom": {
+      "firstName": "Jedidiah",
+      "fullName": "Jedidiah",
+      "title": "The Groom",
+      "bio": "Son of their loving families",
+      "photo": "/wedding.invitation/assets/couple/groom-navy-sherwani.jpg"
     }
   },
   "monogram": "N & J",
@@ -49,23 +49,23 @@
       "venue": "Baptist Church Sanathnagar",
       "address": "Bungalow no 17, Street No 3, Czech Colony, Sanath Nagar, Hyderabad, Telangana 500018",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Baptist+Church+Sanathnagar+Bungalow+no+17+Street+No+3+Czech+Colony+Sanath+Nagar+Hyderabad+500018",
-      "description": "Join us for an evening of celebration, joyful fellowship, and dinner following the wedding ceremony.",
+      "description": "Join us for a celebration, joyful fellowship, and dinner following the wedding ceremony.",
       "badge": "Celebration & Dinner",
       "isConfirmed": true
     }
   ],
   "gallery": [
     {
-      "url": "/wedding.invitation/assets/couple/groom-navy-sherwani.jpg",
-      "title": "Jedidiah",
-      "caption": "",
-      "alt": "Jedidiah"
-    },
-    {
       "url": "/wedding.invitation/assets/couple/bride-lavender-gown.jpg",
       "title": "Neelima",
       "caption": "",
       "alt": "Neelima"
+    },
+    {
+      "url": "/wedding.invitation/assets/couple/groom-navy-sherwani.jpg",
+      "title": "Jedidiah",
+      "caption": "",
+      "alt": "Jedidiah"
     }
   ],
   "music": {
