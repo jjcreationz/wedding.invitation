@@ -1,27 +1,25 @@
+
 // Event-Driven Live Wedding Countdown & Dynamic Post-Wedding Experience
-// Manages the 3 distinct states:
-// 1. Before 2026-12-29T16:00:00+05:30: Live 4-ring countdown
-// 2. 2026-12-29T16:00:00+05:30 to 2026-12-30T00:00:00+05:30: "It's Our Special Day!"
-// 3. From 2026-12-30T00:00:00+05:30 onwards: "Oops! You're Too Late! We're Married!"
+// Wedding: 16 December 2026 at 10:30 AM IST
 
-export const WEDDING_START_ISO = "2026-12-29T16:00:00+05:30";
-export const WEDDING_END_ISO = "2026-12-30T00:00:00+05:30";
+export const WEDDING_START_ISO = "2026-12-16T10:30:00+05:30";
+export const WEDDING_END_ISO = "2026-12-17T00:00:00+05:30";
 
-export const WEDDING_START_EPOCH = Date.parse(WEDDING_START_ISO); // 1798540200000
-export const WEDDING_END_EPOCH = Date.parse(WEDDING_END_ISO);     // 1798569000000
+export const WEDDING_START_EPOCH = Date.parse(WEDDING_START_ISO);
+export const WEDDING_END_EPOCH = Date.parse(WEDDING_END_ISO);
 
-const RING_CIRCUMFERENCE = 263.89; // 2 * Math.PI * 42
+const RING_CIRCUMFERENCE = 263.89;
 
 export type CountdownState = "countdown" | "special-day" | "married";
 
-export function getCountdownState(now: number): CountdownState {
-  if (now < WEDDING_START_EPOCH) {
-    return "countdown";
-  } else if (now < WEDDING_END_EPOCH) {
-    return "special-day";
-  } else {
-    return "married";
-  }
+export function getCountdownState(
+  now: number,
+  startEpoch: number = WEDDING_START_EPOCH,
+  endEpoch: number = WEDDING_END_EPOCH
+): CountdownState {
+  if (now < startEpoch) return "countdown";
+  if (now < endEpoch) return "special-day";
+  return "married";
 }
 
 function getCurrentTime(): number {
@@ -31,16 +29,43 @@ function getCurrentTime(): number {
   return Date.now();
 }
 
+// Calculate midnight after the wedding in the same timezone as the supplied ISO date.
+function getNextLocalMidnight(isoDate: string, startEpoch: number): number {
+  const match = isoDate.match(/^(\d{4})-(\d{2})-(\d{2})T.*(Z|[+-]\d{2}:\d{2})$/);
+
+  if (!match) {
+    return startEpoch + 24 * 60 * 60 * 1000;
+  }
+
+  const [, year, month, day, offset] = match;
+
+  const nextDate = new Date(Date.UTC(
+    Number(year),
+    Number(month) - 1,
+    Number(day) + 1
+  ));
+
+  const dateString = [
+    nextDate.getUTCFullYear(),
+    String(nextDate.getUTCMonth() + 1).padStart(2, "0"),
+    String(nextDate.getUTCDate()).padStart(2, "0")
+  ].join("-");
+
+  return Date.parse(`${dateString}T00:00:00${offset}`);
+}
+
 function setRingProgress(el: HTMLElement | null, ratio: number) {
   if (!el) return;
+
   const clamped = Math.max(0, Math.min(1, ratio));
-  // At ratio = 1 (full), offset = 0; at ratio = 0 (empty), offset = RING_CIRCUMFERENCE
   const offset = RING_CIRCUMFERENCE * (1 - clamped);
+
   el.style.strokeDashoffset = offset.toFixed(2);
 }
 
 function triggerCelebratoryConfetti() {
   if (typeof window === "undefined") return;
+
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return;
   }
@@ -53,6 +78,7 @@ function triggerCelebratoryConfetti() {
 
   const section = document.getElementById("countdown-section");
   const rect = section?.getBoundingClientRect() || canvas.getBoundingClientRect();
+
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const w = rect.width || window.innerWidth;
   const h = rect.height || window.innerHeight;
@@ -61,16 +87,17 @@ function triggerCelebratoryConfetti() {
   canvas.height = h * dpr;
   canvas.style.width = `${w}px`;
   canvas.style.height = `${h}px`;
+
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   const colors = [
-    "#C5A56D", // Champagne Gold
-    "#E2CA92", // Warm Soft Gold
-    "#D8C4EC", // Soft Lavender
-    "#BEA6D6", // Dusty Lilac
-    "#9B7CB8", // Mauve
-    "#73558D", // Deep Lavender
-    "#FFFDF8"  // Ivory
+    "#C5A56D",
+    "#E2CA92",
+    "#D8C4EC",
+    "#BEA6D6",
+    "#9B7CB8",
+    "#73558D",
+    "#FFFDF8"
   ];
 
   interface ConfettiParticle {
@@ -95,6 +122,7 @@ function triggerCelebratoryConfetti() {
   for (let i = 0; i < count; i++) {
     const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.4;
     const speed = Math.random() * 3.8 + 1.8;
+
     particles.push({
       x: cx + (Math.random() - 0.5) * 40,
       y: cy + (Math.random() - 0.5) * 40,
@@ -110,11 +138,12 @@ function triggerCelebratoryConfetti() {
     });
   }
 
-  let startTime = performance.now();
-  const duration = 2800; // 2.8 seconds
+  const startTime = performance.now();
+  const duration = 2800;
 
   function animate(nowTime: number) {
     const elapsed = nowTime - startTime;
+
     if (elapsed > duration) {
       ctx?.clearRect(0, 0, w, h);
       return;
@@ -122,13 +151,15 @@ function triggerCelebratoryConfetti() {
 
     ctx?.clearRect(0, 0, w, h);
 
-    const fadeFactor = elapsed > 1800 ? Math.max(0, 1 - (elapsed - 1800) / 1000) : 1;
+    const fadeFactor = elapsed > 1800
+      ? Math.max(0, 1 - (elapsed - 1800) / 1000)
+      : 1;
 
     for (const p of particles) {
       p.x += p.vx;
       p.y += p.vy;
-      p.vy += 0.08; // gentle gravity
-      p.vx *= 0.985; // air resistance
+      p.vy += 0.08;
+      p.vx *= 0.985;
       p.rotation += p.rotationSpeed;
       p.wobble += p.wobbleSpeed;
 
@@ -143,11 +174,13 @@ function triggerCelebratoryConfetti() {
       ctx!.fillStyle = p.color;
 
       ctx!.beginPath();
+
       if (typeof ctx!.roundRect === "function") {
         ctx!.roundRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65, 2);
       } else {
         ctx!.rect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
       }
+
       ctx!.fill();
       ctx!.restore();
     }
@@ -158,8 +191,11 @@ function triggerCelebratoryConfetti() {
   requestAnimationFrame(animate);
 }
 
-export function setupCountdownListener(defaultIsoDate: string = WEDDING_START_ISO) {
+export function setupCountdownListener(
+  defaultIsoDate: string = WEDDING_START_ISO
+) {
   const section = document.getElementById("countdown-section");
+
   const daysEl = document.getElementById("countdown-days");
   const hoursEl = document.getElementById("countdown-hours");
   const minsEl = document.getElementById("countdown-mins");
@@ -176,12 +212,27 @@ export function setupCountdownListener(defaultIsoDate: string = WEDDING_START_IS
 
   if (!section) return;
 
+  // Use the wedding date supplied by wedding.json.
+  const weddingStartEpoch = Date.parse(defaultIsoDate);
+
+  if (!Number.isFinite(weddingStartEpoch)) {
+    console.error("Invalid wedding date:", defaultIsoDate);
+    return;
+  }
+
+  const weddingEndEpoch = getNextLocalMidnight(
+    defaultIsoDate,
+    weddingStartEpoch
+  );
+
   let countdownInterval: ReturnType<typeof setInterval> | null = null;
   let isActive = false;
   let currentState: CountdownState | null = null;
   let hasCelebratedSpecialDay = false;
 
-  function updateDigit(el: HTMLElement, val: string) {
+  function updateDigit(el: HTMLElement | null, val: string) {
+    if (!el) return;
+
     if (el.textContent !== val) {
       el.textContent = val;
       el.classList.remove("digit-tick");
@@ -190,13 +241,23 @@ export function setupCountdownListener(defaultIsoDate: string = WEDDING_START_IS
     }
   }
 
-  function applyState(newState: CountdownState, triggerConfetti: boolean = false) {
-    const isStateChange = currentState !== newState;
+  function applyState(
+    newState: CountdownState,
+    triggerConfetti: boolean = false
+  ) {
     currentState = newState;
 
-    if (panelTimer) panelTimer.style.display = newState === "countdown" ? "block" : "none";
-    if (panelSpecialDay) panelSpecialDay.style.display = newState === "special-day" ? "block" : "none";
-    if (panelMarried) panelMarried.style.display = newState === "married" ? "block" : "none";
+    if (panelTimer) {
+      panelTimer.style.display = newState === "countdown" ? "block" : "none";
+    }
+
+    if (panelSpecialDay) {
+      panelSpecialDay.style.display = newState === "special-day" ? "block" : "none";
+    }
+
+    if (panelMarried) {
+      panelMarried.style.display = newState === "married" ? "block" : "none";
+    }
 
     if (newState === "special-day" && triggerConfetti && !hasCelebratedSpecialDay) {
       hasCelebratedSpecialDay = true;
@@ -206,39 +267,54 @@ export function setupCountdownListener(defaultIsoDate: string = WEDDING_START_IS
 
   function startCountdown() {
     if (isActive) return;
+
     isActive = true;
 
-    // Reveal the countdown section with smooth entrance
-    section!.classList.remove("countdown-dormant");
-    section!.classList.add("countdown-active");
-    section!.setAttribute("aria-hidden", "false");
+    section.classList.remove("countdown-dormant");
+    section.classList.add("countdown-active");
+    section.setAttribute("aria-hidden", "false");
 
     function tick() {
       const now = getCurrentTime();
-      const state = getCountdownState(now);
+
+      const state = getCountdownState(
+        now,
+        weddingStartEpoch,
+        weddingEndEpoch
+      );
 
       if (state === "countdown") {
-        applyState("countdown", false);
-        const distance = Math.max(0, WEDDING_START_EPOCH - now);
+        applyState("countdown");
+
+        const distance = Math.max(0, weddingStartEpoch - now);
 
         const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        const minutes = Math.floor(
+          (distance % (1000 * 60 * 60)) / (1000 * 60)
+        );
+        const seconds = Math.floor(
+          (distance % (1000 * 60)) / 1000
+        );
 
-        if (daysEl) updateDigit(daysEl, String(days).padStart(2, "0"));
-        if (hoursEl) updateDigit(hoursEl, String(hours).padStart(2, "0"));
-        if (minsEl) updateDigit(minsEl, String(minutes).padStart(2, "0"));
-        if (secsEl) updateDigit(secsEl, String(seconds).padStart(2, "0"));
+        updateDigit(daysEl, String(days).padStart(2, "0"));
+        updateDigit(hoursEl, String(hours).padStart(2, "0"));
+        updateDigit(minsEl, String(minutes).padStart(2, "0"));
+        updateDigit(secsEl, String(seconds).padStart(2, "0"));
 
         setRingProgress(ringSecs, seconds / 60);
         setRingProgress(ringMins, minutes / 60);
         setRingProgress(ringHours, hours / 24);
         setRingProgress(ringDays, Math.min(1, days / 365));
+
       } else if (state === "special-day") {
         applyState("special-day", true);
+
       } else {
-        applyState("married", false);
+        applyState("married");
+
         if (countdownInterval) {
           clearInterval(countdownInterval);
           countdownInterval = null;
@@ -247,11 +323,15 @@ export function setupCountdownListener(defaultIsoDate: string = WEDDING_START_IS
     }
 
     tick();
-    if (countdownInterval) clearInterval(countdownInterval);
+
+    if (countdownInterval) {
+      clearInterval(countdownInterval);
+    }
+
     countdownInterval = setInterval(tick, 1000);
   }
 
-  // Ensure storage is clear and countdown always starts dormant on page load/refresh
+  // Clear old scratch-reveal storage.
   try {
     sessionStorage.removeItem("wedding_scratch_revealed");
     localStorage.removeItem("wedding_scratch_revealed");
@@ -261,8 +341,12 @@ export function setupCountdownListener(defaultIsoDate: string = WEDDING_START_IS
   section.classList.remove("countdown-active");
   section.setAttribute("aria-hidden", "true");
 
-  // Listener for scratch-completion event: reveals countdown smoothly
-  window.addEventListener("wedding-date-revealed", () => {
-    startCountdown();
-  }, { once: true });
+  // Start the countdown after the scratch card is revealed.
+  window.addEventListener(
+    "wedding-date-revealed",
+    () => {
+      startCountdown();
+    },
+    { once: true }
+  );
 }
