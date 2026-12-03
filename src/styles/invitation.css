@@ -1,0 +1,5400 @@
+/* ========================================================
+   ONE CONTINUOUS SINGLE-PAGE WEDDING INVITATION WEBSITE
+   ======================================================== */
+
+/* Main Wedding Site Container (Renders immediately on page load) */
+#wedding-site,
+.wedding-site {
+  width: 100%;
+  max-width: none;
+  opacity: 1;
+  visibility: visible;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+}
+
+/* Main Website Full-Width Shell */
+.invitation-shell {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+/* Responsive Content Container for Standard Sections (1100px max readable width) */
+.content-container {
+  width: min(100% - 40px, 1100px);
+  margin-inline: auto;
+  position: relative;
+}
+
+/* Header & Language Switcher Bar */
+.invitation-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 16px 24px;
+  width: 100%;
+  max-width: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 70;
+  pointer-events: none;
+}
+
+.invitation-top-bar .language-switch-btn {
+  pointer-events: auto;
+}
+
+.language-switch-btn {
+  background: var(--bg-panel);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  color: var(--color-champagne);
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.language-switch-btn:hover {
+  background: #FFF;
+  color: var(--color-text);
+}
+
+/* ========================================================
+   SECTION 1: FULL-PAGE INVITATION STATIONERY (#invitation-cover)
+   ======================================================== */
+#invitation-cover,
+.invitation-page-fullbleed,
+.hero-section-fullbleed {
+  width: 100vw;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin: 0;
+  padding: clamp(16px, 2.5vh, 28px) clamp(16px, 3vw, 36px);
+  box-sizing: border-box;
+  background-color: #FAF6EE;
+  background-image: 
+    repeating-linear-gradient(0deg, rgba(160, 140, 115, 0.02) 0px, rgba(160, 140, 115, 0.02) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(90deg, rgba(160, 140, 115, 0.02) 0px, rgba(160, 140, 115, 0.02) 1px, transparent 1px, transparent 3px),
+    radial-gradient(circle at 50% 35%, rgba(255, 253, 248, 0.95) 0%, rgba(250, 246, 238, 0.8) 60%, rgba(242, 234, 222, 0.9) 100%);
+}
+
+/* Perimeter Double Border Frame */
+.invitation-page-border {
+  position: absolute;
+  inset: clamp(10px, 2vw, 24px);
+  border: 1.5px solid var(--color-champagne);
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+  z-index: 2;
+  box-shadow: inset 0 0 30px rgba(199, 167, 123, 0.08);
+}
+
+.invitation-page-inner-border {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(199, 167, 123, 0.35);
+  border-radius: calc(var(--radius-sm) - 2px);
+  pointer-events: none;
+}
+
+/* Corner Botanical Ornaments */
+.invitation-corner-ornaments {
+  position: absolute;
+  inset: clamp(12px, 2.2vw, 26px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.corner-ornament {
+  position: absolute;
+  color: var(--color-champagne);
+  font-size: clamp(14px, 1.8vw, 22px);
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.corner-top-left { top: 6px; left: 6px; }
+.corner-top-right { top: 6px; right: 6px; transform: scaleX(-1); }
+.corner-bottom-left { bottom: 6px; left: 6px; transform: scaleY(-1); }
+.corner-bottom-right { bottom: 6px; right: 6px; transform: scale(-1); }
+
+/* Full-Page Content */
+.invitation-full-container {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  max-width: min(92vw, 760px);
+  margin: auto;
+  padding: 4px 8px;
+}
+
+.invitation-crest-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(118px, 18.2vw, 175px);
+  height: clamp(118px, 18.2vw, 175px);
+  margin: 0 auto clamp(4px, 1vh, 10px);
+}
+
+.invitation-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: contrast(1.04) brightness(0.99);
+}
+
+.invitation-lead-text,
+.cover-intro-lead {
+  font-family: var(--font-sans);
+  font-size: clamp(0.68rem, 1.4vw, 0.84rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  max-width: 440px;
+  line-height: 1.55;
+  margin: 0 auto;
+}
+
+.invitation-couple-block,
+.cover-couple-names {
+  margin: clamp(4px, 1.2vh, 12px) 0 clamp(2px, 0.8vh, 8px);
+}
+
+.invitation-bride-name,
+.invitation-groom-name,
+.cover-bride-name,
+.cover-groom-name {
+  font-family: var(--font-serif-primary);
+  font-size: clamp(2.1rem, 5.2vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--color-text);
+  letter-spacing: 0.02em;
+}
+
+.invitation-ampersand,
+.cover-ampersand {
+  font-family: var(--font-script);
+  font-size: clamp(1.8rem, 4.2vw, 2.8rem);
+  color: var(--color-champagne);
+  display: block;
+  line-height: 0.85;
+  margin: 2px 0;
+}
+
+.hero-divider {
+  margin: clamp(4px, 1vh, 10px) auto !important;
+}
+
+.invitation-hero-date-block {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: clamp(4px, 1vh, 10px) auto;
+}
+
+.hero-date-line {
+  width: clamp(28px, 6vw, 56px);
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-champagne), transparent);
+}
+
+.invitation-hero-date {
+  font-family: var(--font-serif-primary);
+  font-size: clamp(0.98rem, 2.1vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.invitation-sub-lead {
+  font-family: var(--font-serif-secondary);
+  font-size: clamp(0.92rem, 1.8vw, 1.15rem);
+  font-style: italic;
+  color: var(--color-text-muted);
+  max-width: 480px;
+  line-height: 1.5;
+  margin: 0 auto;
+}
+
+.invitation-scroll-prompt {
+  margin-top: clamp(12px, 2vh, 22px);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: clamp(0.7rem, 1.4vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 20px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.invitation-scroll-prompt:hover,
+.invitation-scroll-prompt:focus-visible {
+  color: var(--color-champagne);
+  transform: translateY(2px);
+}
+
+.invitation-scroll-sparkle {
+  color: var(--color-champagne);
+  font-size: 0.85rem;
+}
+
+.invitation-scroll-arrow {
+  font-size: 1.25rem;
+  color: var(--color-champagne);
+  animation: heroBounce 2s infinite ease-in-out;
+  line-height: 1;
+}
+
+@keyframes heroBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* ========================================================
+   SECTION 3: COUNTDOWN (CLEAN, SEAMLESS CONTAINER)
+   ======================================================== */
+#countdown-section {
+  background: transparent;
+  width: 100%;
+  padding: clamp(32px, 5vh, 52px) 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.countdown-container {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.countdown-rings-grid {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(16px, 3.8vw, 42px);
+  width: 100%;
+}
+
+.countdown-circle-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.circle-graphic-box {
+  position: relative;
+  width: clamp(72px, 10.5vw, 90px);
+  height: clamp(72px, 10.5vw, 90px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.ring-bg {
+  fill: none;
+  stroke-width: 3.5;
+}
+
+.ring-meter {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 263.89;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Individual Unit Themes (Delicate Watercolor Palette) */
+/* Days: Muted sage green */
+.unit-days .ring-bg {
+  stroke: rgba(123, 139, 117, 0.22);
+}
+.unit-days .ring-meter {
+  stroke: #7B8B75;
+}
+
+/* Hours: Soft blush pink */
+.unit-hours .ring-bg {
+  stroke: rgba(210, 140, 144, 0.22);
+}
+.unit-hours .ring-meter {
+  stroke: #D28C90;
+}
+
+/* Minutes: Gentle peach */
+.unit-mins .ring-bg {
+  stroke: rgba(217, 149, 119, 0.22);
+}
+.unit-mins .ring-meter {
+  stroke: #D99577;
+}
+
+/* Seconds: Subtle warm champagne / gold */
+.unit-secs .ring-bg {
+  stroke: rgba(197, 163, 106, 0.25);
+}
+.unit-secs .ring-meter {
+  stroke: #C5A36A;
+}
+
+.circle-center-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.countdown-circle-num {
+  font-family: var(--font-serif-primary);
+  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+  font-weight: 600;
+  color: #38302A;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  display: inline-block;
+}
+
+.countdown-circle-label {
+  font-family: var(--font-sans);
+  font-size: clamp(0.58rem, 0.95vw, 0.68rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7B6E65;
+  font-weight: 700;
+  margin-top: 8px;
+  display: block;
+}
+
+/* Mobile Responsiveness: Clean 2-by-2 arrangement */
+@media (max-width: 600px) {
+  #countdown-section {
+    padding: 28px 16px;
+  }
+
+  .countdown-rings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 24px;
+    max-width: 210px;
+    margin: 0 auto;
+    justify-items: center;
+  }
+
+  .circle-graphic-box {
+    width: 72px;
+    height: 72px;
+  }
+
+  .countdown-circle-num {
+    font-size: 1.6rem;
+  }
+
+  .countdown-circle-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    margin-top: 6px;
+  }
+}
+
+/* Tablet Responsiveness */
+@media (min-width: 601px) and (max-width: 860px) {
+  .countdown-rings-grid {
+    gap: 20px;
+  }
+  .circle-graphic-box {
+    width: 74px;
+    height: 74px;
+  }
+  .countdown-circle-num {
+    font-size: 1.65rem;
+  }
+}
+
+/* Section Shared Rules (Responsive container up to 1100px on desktop) */
+.invite-section:not(.hero-section-fullbleed):not(.scratch-section-fullbleed) {
+  width: min(100% - 40px, 1100px);
+  margin-inline: auto;
+  padding: clamp(40px, 6vh, 64px) 0;
+  position: relative;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .invite-section:not(.hero-section-fullbleed):not(.scratch-section-fullbleed) {
+    width: 100%;
+    padding: 36px 18px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .invite-section:not(.hero-section-fullbleed):not(.scratch-section-fullbleed) {
+    width: min(100% - 32px, 900px);
+  }
+}
+
+.section-heading-block {
+  text-align: center;
+  margin-bottom: 24px;
+  max-width: 680px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.section-label {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
+  margin-bottom: 6px;
+  display: block;
+  font-weight: 700;
+}
+
+.section-title {
+  font-family: var(--font-serif-primary);
+  font-size: 2.15rem;
+  font-weight: 500;
+  color: var(--color-text);
+  line-height: 1.25;
+}
+
+.section-desc {
+  font-family: var(--font-serif-secondary);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  margin-top: 6px;
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ========================================================
+   SECTION 4: WEDDING ITINERARY (CEREMONY & RECEPTION)
+   ======================================================== */
+.two-event-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+@media (min-width: 820px) {
+  .two-event-layout {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    align-items: stretch;
+  }
+}
+
+.event-card {
+  padding: clamp(28px, 4vw, 40px) clamp(22px, 3vw, 32px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 32px rgba(81, 70, 63, 0.08);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(81, 70, 63, 0.12);
+}
+
+.event-card-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.event-card-header {
+  margin-bottom: 20px;
+}
+
+.ceremony-card {
+  background: radial-gradient(circle at 50% 10%, #FFFDF8 0%, #F9F4EB 100%);
+  border: 1.5px solid rgba(110, 139, 118, 0.35);
+}
+
+.reception-card {
+  background: radial-gradient(circle at 50% 10%, #FFFDF8 0%, #F8F1E7 100%);
+  border: 1.5px solid rgba(199, 167, 123, 0.45);
+}
+
+.event-badge {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 16px;
+  margin-bottom: 14px;
+  align-self: center;
+}
+
+.badge-ceremony {
+  background: rgba(110, 139, 118, 0.15);
+  color: var(--color-forest);
+  border: 1px solid rgba(110, 139, 118, 0.3);
+}
+
+.badge-reception {
+  background: rgba(199, 167, 123, 0.18);
+  color: var(--color-champagne-dark, #9E7D47);
+  border: 1px solid rgba(199, 167, 123, 0.38);
+}
+
+.event-title {
+  font-family: var(--font-serif-primary);
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.event-mini-divider {
+  margin: 8px auto 14px !important;
+}
+
+.event-description {
+  font-family: var(--font-serif-secondary);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin: 0 auto;
+  max-width: 420px;
+}
+
+.event-details-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 20px 0;
+  text-align: left;
+}
+
+.event-detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.detail-icon {
+  font-size: 1.2rem;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+.detail-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detail-label {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
+}
+
+.detail-value {
+  font-family: var(--font-serif-primary);
+  font-size: 1.05rem;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.detail-value.time-highlight {
+  color: var(--color-forest);
+  font-weight: 700;
+}
+
+.detail-sub {
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+.detail-pending {
+  font-family: var(--font-serif-secondary);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--color-champagne-dark, #9E7D47);
+  font-weight: 500;
+}
+
+.detail-notice {
+  font-style: italic;
+  color: var(--color-rose);
+  font-size: 0.82rem;
+}
+
+.reception-status-banner {
+  background: rgba(199, 167, 123, 0.12);
+  border: 1px dashed rgba(199, 167, 123, 0.45);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin: 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.status-sparkle {
+  color: var(--color-champagne);
+  font-size: 0.85rem;
+}
+
+.event-action-wrap {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.event-directions-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 20px;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ========================================================
+   SECTION 6: PHOTO GALLERY
+   ======================================================== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(280px, 400px));
+  gap: 24px;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  justify-content: center;
+}
+
+@media (max-width: 680px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    gap: 20px;
+  }
+}
+
+.gallery-card {
+  position: relative;
+  aspect-ratio: 3/4;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  border: 1px solid var(--color-border-subtle);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gallery-card:hover img {
+    transform: scale(1.03);
+  }
+}
+
+.gallery-card:active {
+  transform: scale(0.98);
+}
+
+.gallery-caption-bar {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  background: linear-gradient(to top, rgba(36, 60, 50, 0.88) 0%, transparent 100%);
+  color: #FFFDF8;
+  padding: 20px 8px 8px;
+  font-family: var(--font-serif-secondary);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Lightbox Modal — Luxury Dark-Plum Full-Screen Preview */
+.lightbox-modal {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  width: 100dvw;
+  height: 100vh;
+  height: 100dvh;
+  background: rgba(22, 11, 28, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 100000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.lightbox-modal.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Luxury Round Close Button with Safe-Area Insets */
+.lightbox-close-btn {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top, 16px));
+  right: max(16px, env(safe-area-inset-right, 16px));
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(45, 26, 56, 0.85);
+  border: 1.5px solid rgba(197, 165, 109, 0.5);
+  color: #FFFDF8;
+  font-size: 1.3rem;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100010;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  line-height: 1;
+  padding: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lightbox-close-btn:hover,
+  .lightbox-close-btn:focus-visible {
+    background: rgba(197, 165, 109, 0.95);
+    color: #2D1A38;
+    transform: scale(1.08);
+    border-color: #FFFDF8;
+    box-shadow: 0 6px 20px rgba(197, 165, 109, 0.4);
+  }
+}
+
+.lightbox-close-btn:active {
+  transform: scale(0.94);
+}
+
+/* Lightbox Navigation Buttons */
+.lightbox-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(45, 26, 56, 0.85) !important;
+  border: 1.5px solid rgba(197, 165, 109, 0.5) !important;
+  color: #FFFDF8 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100008;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.lightbox-prev-btn {
+  left: max(16px, env(safe-area-inset-left, 16px));
+}
+
+.lightbox-next-btn {
+  right: max(16px, env(safe-area-inset-right, 16px));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lightbox-nav-btn:hover,
+  .lightbox-nav-btn:focus-visible {
+    background: rgba(197, 165, 109, 0.95) !important;
+    color: #2D1A38 !important;
+    transform: translateY(-50%) scale(1.08);
+    border-color: #FFFDF8 !important;
+    box-shadow: 0 6px 20px rgba(197, 165, 109, 0.4);
+  }
+}
+
+.lightbox-nav-btn:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+/* Centred Content Box */
+.lightbox-img-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: min(88vw, 850px);
+  max-height: min(84vh, 850px);
+  padding: 0;
+  margin: auto;
+  z-index: 100005;
+  transform: scale(0.98);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.lightbox-modal.is-active .lightbox-img-box {
+  transform: scale(1);
+}
+
+/* Centred, Undistorted Photograph Preview */
+.lightbox-img-box img {
+  max-width: 100%;
+  max-height: min(68vh, 700px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(197, 165, 109, 0.3);
+  display: block;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Lightbox Caption & Details */
+.lightbox-caption-wrap {
+  text-align: center;
+  max-width: min(90vw, 550px);
+  padding: 0 12px;
+}
+
+.lightbox-counter {
+  color: #C5A56D;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.lightbox-preview-title {
+  color: #FFFDF8;
+  font-family: var(--font-serif-primary);
+  font-size: clamp(1.05rem, 3.2vw, 1.25rem);
+  font-weight: 500;
+  margin: 0 0 2px;
+  letter-spacing: 0.02em;
+}
+
+.lightbox-preview-caption {
+  color: #E8DCEE;
+  font-family: var(--font-serif-secondary);
+  font-size: clamp(0.84rem, 2.4vw, 0.95rem);
+  font-style: italic;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Mobile-Specific Adaptations (Portrait) */
+@media (max-width: 600px) {
+  .lightbox-img-box {
+    max-width: calc(100vw - 98px) !important;
+    max-height: 82vh !important;
+    gap: 8px;
+  }
+
+  .lightbox-img-box img {
+    max-height: 64vh !important;
+  }
+
+  .lightbox-nav-btn {
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  .lightbox-prev-btn {
+    left: 6px !important;
+  }
+
+  .lightbox-next-btn {
+    right: 6px !important;
+  }
+}
+
+/* Mobile Landscape Adaptations */
+@media (max-height: 500px) and (orientation: landscape) {
+  .lightbox-img-box {
+    max-width: calc(100vw - 110px) !important;
+    max-height: 86vh !important;
+    gap: 4px;
+  }
+
+  .lightbox-img-box img {
+    max-height: 72vh !important;
+  }
+
+  .lightbox-caption-wrap {
+    padding: 0 6px;
+  }
+
+  .lightbox-preview-caption {
+    display: none; /* Keep preview compact in short landscape view */
+  }
+
+  .lightbox-nav-btn {
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  .lightbox-prev-btn {
+    left: 8px !important;
+  }
+
+  .lightbox-next-btn {
+    right: 8px !important;
+  }
+}
+
+/* ========================================================
+   SECTION 7: ILLUSTRATED CLOSING SECTION
+   ======================================================== */
+.closing-landscape-wrapper {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-float);
+  background-color: var(--color-forest);
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.closing-garden-art {
+  width: 100%;
+  aspect-ratio: 3/4.2;
+  object-fit: cover;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .closing-garden-art {
+    aspect-ratio: 16/9;
+    max-height: 520px;
+  }
+}
+
+.closing-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(36, 60, 50, 0.25) 0%, rgba(36, 60, 50, 0.82) 55%, #1C3028 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 32px 24px 38px;
+  text-align: center;
+  color: #FFFDF8;
+}
+
+.closing-heading {
+  font-family: var(--font-serif-primary);
+  font-size: 2.35rem;
+  font-weight: 500;
+  color: #FFFDF8;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.closing-message-text {
+  font-family: var(--font-serif-secondary);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 380px;
+  color: #E8E2D8;
+  margin-bottom: 16px;
+}
+
+.closing-signature-text {
+  font-family: var(--font-script);
+  font-size: 2.4rem;
+  color: var(--color-champagne-light);
+  margin-bottom: 2px;
+}
+
+.closing-family-hosts {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-blush);
+  font-weight: 700;
+}
+
+/* ========================================================
+   SECTION 8: BOTTOM-CENTER MUSIC PLAYER
+   ======================================================== */
+.music-player-fixed {
+  position: fixed;
+  bottom: clamp(16px, 2.5vh, 24px);
+  right: clamp(16px, 2.5vw, 24px);
+  left: auto;
+  transform: none;
+  z-index: 99;
+}
+
+.music-circle-control {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--bg-panel);
+  border: 1.5px solid var(--color-champagne);
+  box-shadow: 0 4px 18px rgba(81, 70, 63, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.music-circle-control:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 22px rgba(199, 167, 123, 0.4);
+}
+
+/* Lavender Theme Floating Music Button */
+body.theme-lavender .music-player-fixed {
+  position: fixed;
+  bottom: max(20px, env(safe-area-inset-bottom, 20px));
+  right: max(20px, env(safe-area-inset-right, 20px));
+  left: auto;
+  transform: none;
+  z-index: 99;
+}
+
+body.theme-lavender .music-circle-control {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(250, 246, 254, 0.94);
+  border: 1.5px solid rgba(197, 165, 109, 0.6);
+  box-shadow: 
+    0 8px 24px rgba(115, 85, 141, 0.28),
+    0 2px 6px rgba(197, 165, 109, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease, background 0.3s ease;
+}
+
+body.theme-lavender .music-circle-control:hover {
+  transform: scale(1.08);
+  background: #FFFFFF;
+  border-color: #C5A56D;
+  box-shadow: 0 10px 28px rgba(115, 85, 141, 0.38);
+}
+
+body.theme-lavender .music-circle-control:active {
+  transform: scale(0.95);
+}
+
+body.theme-lavender #music-icon-playing {
+  stroke: #73558D !important;
+}
+
+body.theme-lavender #music-icon-muted {
+  stroke: #55346E !important;
+}
+
+@media (max-width: 768px) {
+  body.theme-lavender .music-player-fixed {
+    bottom: max(16px, env(safe-area-inset-bottom, 16px));
+    right: max(16px, env(safe-area-inset-right, 16px));
+  }
+  body.theme-lavender .music-circle-control {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+
+/* ========================================================
+   PART 2: SCRATCH TO REVEAL WEDDING DATE SECTION
+   ======================================================== */
+.scratch-section-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.scratch-prompt-lead {
+  font-family: var(--font-serif-secondary);
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  max-width: 320px;
+  margin: 6px auto 0;
+  font-style: italic;
+}
+
+/* ========================================================
+   SECTION 2: FULL-BLEED SCRATCH-TO-REVEAL (#scratch-reveal-section)
+   ======================================================== */
+#scratch-reveal-section,
+.scratch-section-fullbleed {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  padding: clamp(48px, 7vh, 80px) 20px;
+  box-sizing: border-box;
+  background: radial-gradient(circle at 50% 35%, #FFFDF8 0%, #F8EFE4 55%, #EBDBC8 100%);
+}
+
+.scratch-ambient-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.scratch-glow-radial {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(100vw, 800px);
+  height: min(100vw, 800px);
+  background: radial-gradient(circle, rgba(255, 253, 248, 0.95) 0%, rgba(248, 239, 226, 0.5) 50%, transparent 75%);
+  pointer-events: none;
+}
+
+.scratch-botanical-accent {
+  position: absolute;
+  top: 50%;
+  width: clamp(140px, 16vw, 240px);
+  height: auto;
+  opacity: 0.75;
+  pointer-events: none;
+  display: none;
+}
+
+.scratch-accent-left {
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.scratch-accent-right {
+  right: 0;
+  transform: translateY(-50%) scaleX(-1);
+}
+
+@media (min-width: 960px) {
+  .scratch-botanical-accent {
+    display: block;
+  }
+}
+
+.scratch-section-header {
+  text-align: center;
+  margin-bottom: clamp(18px, 3vh, 28px);
+  position: relative;
+  z-index: 5;
+}
+
+.scratch-prompt-lead {
+  font-family: var(--font-serif-secondary);
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  color: var(--color-text-muted);
+  max-width: 420px;
+  margin: 6px auto 0;
+  font-style: italic;
+}
+
+.scratch-card-wrapper {
+  max-width: 600px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  z-index: 5;
+}
+
+.scratch-confetti-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(96vw, 680px);
+  height: 480px;
+  pointer-events: none;
+  z-index: 25;
+}
+
+/* Continuous Floating Ambient Confetti Canvas */
+.ambient-confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none !important;
+  z-index: 45;
+  opacity: 0;
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ambient-confetti-canvas.active {
+  opacity: 1;
+}
+
+.scratch-card-container {
+  position: relative;
+  width: min(82vw, 380px);
+  aspect-ratio: 340 / 320;
+  height: auto;
+  margin: 0 auto;
+  /* Soft, natural shadow for luxury lavender silk heart */
+  filter: drop-shadow(0 12px 28px rgba(115, 85, 141, 0.18)) drop-shadow(0 4px 10px rgba(148, 116, 178, 0.12));
+  transition: filter 0.4s ease;
+}
+
+/* Subtle Silk Light Shift (Soft Minimal Fabric Sheen) */
+.scratch-silk-sheen,
+.scratch-velvet-sheen,
+.scratch-foil-shimmer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: url(#svg-heart-clip);
+  -webkit-clip-path: url(#svg-heart-clip);
+  background: linear-gradient(
+    118deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.05) 48%,
+    rgba(255, 255, 255, 0.12) 52%,
+    rgba(255, 255, 255, 0.05) 56%,
+    transparent 72%
+  );
+  background-size: 260% 100%;
+  animation: silkLightShift 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none !important;
+  z-index: 12;
+  mix-blend-mode: soft-light;
+  transition: opacity 0.5s ease;
+}
+
+[data-revealed="true"] .scratch-silk-sheen,
+[data-revealed="true"] .scratch-velvet-sheen,
+[data-revealed="true"] .scratch-foil-shimmer {
+  opacity: 0 !important;
+  animation: none !important;
+  pointer-events: none !important;
+}
+
+@keyframes silkLightShift {
+  0% {
+    background-position: 180% 0;
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.85;
+  }
+  64% {
+    background-position: -80% 0;
+    opacity: 0.85;
+  }
+  80%, 100% {
+    background-position: -80% 0;
+    opacity: 0;
+  }
+}
+
+/* Heart-shaped Revealed Card Underneath */
+.scratch-underneath-card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.scratch-heart-shape {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 30%, #FFFDF8 0%, #FBF4E8 70%, #EFE1CF 100%);
+  clip-path: url(#svg-heart-clip);
+  box-shadow: 0 16px 42px rgba(81, 70, 63, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(14px, 3.2vw, 24px) clamp(16px, 3vw, 24px) clamp(20px, 4vw, 32px);
+  box-sizing: border-box;
+  border: 1px solid rgba(199, 167, 123, 0.4);
+}
+
+.scratch-inner-typography {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 250px;
+  transform: translateY(-8px);
+}
+
+.scratch-tagline {
+  font-family: var(--font-sans);
+  font-size: clamp(0.62rem, 1.3vw, 0.72rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
+  font-weight: 700;
+  margin-bottom: 1px;
+}
+
+.scratch-date-highlight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1px 0;
+}
+
+.scratch-day-num {
+  font-family: var(--font-serif-primary);
+  font-size: clamp(2.3rem, 6vw, 3rem);
+  font-weight: 600;
+  line-height: 0.95;
+  color: var(--color-text);
+  letter-spacing: 0.02em;
+}
+
+.scratch-month-year {
+  font-family: var(--font-serif-secondary);
+  font-size: clamp(0.96rem, 2.1vw, 1.2rem);
+  font-weight: 600;
+  color: var(--color-rose);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.scratch-weekday {
+  font-family: var(--font-sans);
+  font-size: clamp(0.64rem, 1.3vw, 0.72rem);
+  color: var(--color-text-muted);
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 1px;
+}
+
+.scratch-ceremony-type {
+  font-family: var(--font-sans);
+  font-size: clamp(0.62rem, 1.25vw, 0.7rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-forest);
+  text-transform: uppercase;
+  margin: 1px 0 2px;
+}
+
+.scratch-mini-divider {
+  color: var(--color-champagne);
+  font-size: 0.65rem;
+  margin: 1px 0;
+}
+
+.scratch-venue-name {
+  font-family: var(--font-serif-primary);
+  font-size: clamp(0.68rem, 1.35vw, 0.8rem);
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  max-width: 195px;
+}
+
+.scratch-city {
+  font-family: var(--font-sans);
+  font-size: clamp(0.55rem, 1.1vw, 0.64rem);
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+/* Canvas Scratch Coating */
+.scratch-canvas-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  cursor: grab;
+  touch-action: none;
+  border-radius: var(--radius-md);
+}
+
+.scratch-canvas-overlay:active {
+  cursor: grabbing;
+}
+
+.scratch-instruction-pill {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 253, 248, 0.95);
+  border: 1px solid var(--color-champagne);
+  border-radius: 20px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  z-index: 15;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  white-space: nowrap;
+}
+
+.scratch-hand-icon {
+  font-size: 0.9rem;
+}
+
+.scratch-accessible-row {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.reveal-accessible-button {
+  background: transparent;
+  border: 1px dashed var(--color-champagne);
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.reveal-accessible-button:hover {
+  background: var(--bg-panel);
+  color: var(--color-text);
+  border-style: solid;
+}
+
+/* Save the Date Action Button */
+.save-date-container {
+  margin-top: 20px;
+  text-align: center;
+  width: 100%;
+}
+
+.save-the-date-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(145deg, #FFFDF8, #F8EFE2);
+  border: 1.5px solid var(--color-champagne);
+  color: var(--color-forest);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(199, 167, 123, 0.35);
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.4, 1);
+}
+
+.save-the-date-button:hover {
+  background: #FFF;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 26px rgba(199, 167, 123, 0.5);
+}
+
+.save-date-hint {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+  margin-top: 8px;
+}
+
+/* ========================================================
+   PART 3: COUNTDOWN DORMANT / ACTIVE STATE
+   ======================================================== */
+.countdown-dormant {
+  display: none !important;
+  opacity: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.countdown-active {
+  display: flex !important;
+  opacity: 1 !important;
+  max-height: none !important;
+  animation: countdownRevealEntrance 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes countdownRevealEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.countdown-target-label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* ========================================================
+   PART 5: INTERACTIVE REALISTIC LUXURY PAPER ENVELOPE OPENING
+   ======================================================== */
+.envelope-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999;
+  background-color: #F8F3EA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 1.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.3s;
+  overflow: hidden;
+  perspective: 1200px;
+  cursor: pointer;
+}
+
+.envelope-overlay.envelope-fade-out {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden;
+}
+
+
+
+.envelope-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, #FFFDF8 0%, #FAF4EA 60%, #EFE5D5 100%);
+  pointer-events: none;
+}
+
+.envelope-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  width: 100vw;
+  height: 100vh;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.envelope-card-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.envelope-packet {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #FAF4EA;
+  border-radius: 0;
+  box-shadow: none;
+  transition: transform 3.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.envelope-is-opening .envelope-packet {
+  transform: translateY(80px);
+}
+
+/* 1. Inside Back Lining */
+.envelope-inside-back {
+  position: absolute;
+  inset: 0;
+  background: #FAF5EC;
+  overflow: hidden;
+  border: none;
+}
+
+.envelope-inside-pattern {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.06) 0%, rgba(212, 175, 55, 0) 70%);
+}
+
+.envelope-inner-card {
+  position: absolute;
+  width: clamp(280px, 84vw, 560px);
+  height: clamp(340px, 60vh, 600px);
+  left: 50%;
+  bottom: 12%;
+  transform: translateX(-50%);
+  background: #FFFDF8;
+  border-radius: 6px;
+  box-shadow: 0 8px 30px rgba(81, 70, 63, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s ease 0.6s, transform 3.0s cubic-bezier(0.25, 0.8, 0.25, 1) 0.6s, visibility 1.2s;
+  z-index: 1;
+}
+
+.envelope-is-opening .envelope-inner-card {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50px);
+}
+
+.inner-card-border {
+  width: 92%;
+  height: 90%;
+  border: 1px solid rgba(199, 167, 123, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px;
+}
+
+.inner-card-monogram {
+  font-family: var(--font-serif-primary);
+  font-size: clamp(1.4rem, 3.5vw, 1.8rem);
+  font-weight: 600;
+  color: var(--color-champagne);
+  letter-spacing: 0.1em;
+}
+
+.inner-card-lead {
+  font-family: var(--font-sans);
+  font-size: clamp(0.6rem, 1.3vw, 0.7rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--color-text-muted);
+}
+
+/* 2. Warm Inner Light (Emerges inside envelope pocket) */
+.envelope-inner-glow {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.3);
+  width: clamp(340px, 60vw, 700px);
+  height: clamp(280px, 50vh, 580px);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 248, 225, 1) 0%, rgba(250, 226, 160, 0.88) 32%, rgba(230, 195, 120, 0.55) 58%, rgba(212, 175, 55, 0.2) 75%, transparent 90%);
+  filter: blur(14px);
+  opacity: 0;
+  z-index: 2; /* Sits behind side flaps (z-index: 3) and bottom flap (z-index: 4) */
+  pointer-events: none;
+  transition: opacity 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s, transform 2.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s;
+}
+
+.envelope-is-opening .envelope-inner-glow {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.35);
+}
+
+/* 3. Side & Bottom Flaps */
+.envelope-side-flaps {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 8px rgba(81, 70, 63, 0.08));
+}
+
+.envelope-bottom-flap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 -3px 10px rgba(81, 70, 63, 0.1));
+}
+
+/* 4. Top Folding Flap (Cinematic Gradual 3D Hinge) */
+.envelope-top-flap-hinge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 56%;
+  z-index: 10;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 2.6s cubic-bezier(0.42, 0, 0.25, 1), z-index 0.01s 1.3s;
+}
+
+.envelope-is-opening .envelope-top-flap-hinge {
+  transform: rotateX(180deg);
+  z-index: 2; /* Cleanly tucks behind open pocket at 90deg */
+}
+
+.envelope-top-flap-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.flap-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flap-face-front {
+  z-index: 2;
+}
+
+.top-flap-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.flap-face-back {
+  transform: rotateX(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top-flap-svg-back {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.top-flap-back-ornament {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-serif-secondary);
+  font-size: 1.5rem;
+  color: var(--color-champagne);
+  opacity: 0.7;
+}
+
+/* 5. Royal J&S Wax Seal Emblem */
+.envelope-wax-seal {
+  position: absolute;
+  bottom: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(66px, 14vw, 84px);
+  height: clamp(66px, 14vw, 84px);
+  border-radius: 50%;
+  z-index: 15;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.envelope-is-opening .envelope-wax-seal {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.9);
+}
+
+.wax-seal-outer-rim {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 32%, #F6DFB6 0%, #D4AF37 55%, #A68026 100%);
+  box-shadow: 
+    0 8px 24px rgba(81, 70, 63, 0.28),
+    0 2px 6px rgba(212, 175, 55, 0.4),
+    inset 0 2px 5px rgba(255, 255, 255, 0.7),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  box-sizing: border-box;
+}
+
+.wax-seal-inner-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFFDF8 0%, #F8EFE0 70%, #EBDDC6 100%);
+  border: 1px solid rgba(166, 128, 38, 0.4);
+  box-shadow: inset 0 1px 4px rgba(81, 70, 63, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seal-crest-img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(81, 70, 63, 0.25));
+}
+
+/* 6. Ambient Expanding Light Bloom (Transitions into invitation) */
+.envelope-light-bloom {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.25);
+  width: 100vmax;
+  height: 100vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(255, 252, 242, 0.96) 0%, rgba(252, 238, 204, 0.82) 28%, rgba(242, 218, 165, 0.5) 52%, rgba(235, 205, 145, 0.2) 72%, transparent 88%);
+  filter: blur(28px);
+  opacity: 0;
+  z-index: 12;
+  pointer-events: none;
+  transition: opacity 1.6s cubic-bezier(0.4, 0, 0.2, 1) 1.5s, transform 2.4s cubic-bezier(0.25, 1, 0.5, 1) 1.5s;
+}
+
+.envelope-is-opening .envelope-light-bloom {
+  opacity: 0.95;
+  transform: translate(-50%, -50%) scale(2.8);
+}
+
+/* 7. Interactive Prompt */
+.envelope-prompt-container {
+  position: absolute;
+  bottom: clamp(24px, 6vh, 48px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 20;
+  pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.envelope-is-opening .envelope-prompt-container {
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  pointer-events: none;
+}
+
+.envelope-tap-pill {
+  background: rgba(255, 253, 248, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--color-champagne);
+  border-radius: 30px;
+  padding: 10px 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 
+    0 6px 20px rgba(199, 167, 123, 0.32),
+    0 2px 8px rgba(81, 70, 63, 0.08);
+  animation: envelopePromptPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes envelopePromptPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 6px 20px rgba(199, 167, 123, 0.32);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 8px 28px rgba(199, 167, 123, 0.52);
+  }
+}
+
+.envelope-prompt-text {
+  font-family: var(--font-sans);
+  font-size: clamp(0.76rem, 1.4vw, 0.84rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--color-text);
+  text-transform: uppercase;
+}
+
+.envelope-sparkle {
+  color: var(--color-champagne);
+  font-size: 0.9rem;
+}
+
+.envelope-caption {
+  font-family: var(--font-serif-secondary);
+  font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+  font-style: italic;
+  color: var(--color-text-muted);
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-packet,
+  .envelope-top-flap-hinge,
+  .envelope-inner-card,
+  .envelope-inner-glow,
+  .envelope-light-bloom,
+  .envelope-overlay {
+    transition-duration: 0.2s !important;
+  }
+  .envelope-top-flap-hinge {
+    transform: none !important;
+  }
+  .envelope-light-bloom {
+    display: none !important;
+  }
+}
+
+/* ========================================================
+   TEMPORARY FLORAL BACKGROUND OPTIONS & PREVIEW SWITCHER
+   ======================================================== */
+
+/* Full-Website Fixed Floral Backdrop Layer */
+.site-theme-fixed-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease, background 0.5s ease;
+}
+
+body.theme-option-1 .site-theme-fixed-backdrop {
+  opacity: 1;
+  background-color: #FBF8F2;
+  background-image: url('/wedding.invitation/assets/decorations/jony-sunny-option-1-floral-background.webp');
+}
+
+body.theme-option-2 .site-theme-fixed-backdrop {
+  opacity: 1;
+  background-color: #FBF9F4;
+  background-image: url('/wedding.invitation/assets/decorations/jony-sunny-option-2-floral-background.webp');
+}
+
+/* Ensure website sections sit above the fixed backdrop */
+#wedding-site {
+  position: relative;
+  z-index: 1;
+}
+
+/* Lavender, Option 1 & 2 Global Website Background Color */
+body.theme-lavender {
+  background-color: #FAF6FB !important;
+}
+
+body.theme-option-1 {
+  background-color: #FBF8F2 !important;
+}
+
+body.theme-option-2 {
+  background-color: #FBF9F4 !important;
+}
+
+/* Section 1: Hero Cover transparency to let the floral background shine through */
+body.theme-option-1 #invitation-cover,
+body.theme-option-2 #invitation-cover {
+  background: transparent !important;
+}
+
+/* Section 2: Scratch to Reveal - Translucent ambient background so floral shows through */
+body.theme-option-1 #scratch-reveal-section,
+body.theme-option-2 #scratch-reveal-section {
+  background: rgba(251, 248, 242, 0.45) !important;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+body.theme-option-1 .scratch-glow-radial,
+body.theme-option-2 .scratch-glow-radial {
+  opacity: 0.35;
+}
+
+/* Section 3: Countdown - Direct transparency */
+body.theme-option-1 #countdown-section,
+body.theme-option-2 #countdown-section {
+  background: transparent !important;
+}
+
+/* Section 4: Schedule Cards */
+body.theme-option-1 .ceremony-card,
+body.theme-option-1 .reception-card,
+body.theme-option-2 .ceremony-card,
+body.theme-option-2 .reception-card {
+  background: rgba(255, 253, 248, 0.88) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Section 5: Gallery Grid */
+body.theme-option-1 #gallery-section,
+body.theme-option-2 #gallery-section {
+  background: transparent !important;
+}
+
+/* Section 6: Closing Section */
+body.theme-option-1 #closing-section,
+body.theme-option-2 #closing-section {
+  background: rgba(251, 248, 242, 0.5) !important;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* Suppress duplicate CSS borders & corner ornaments when a floral option is active */
+body.theme-option-1 .invitation-page-border,
+body.theme-option-1 .invitation-corner-ornaments,
+body.theme-option-2 .invitation-page-border,
+body.theme-option-2 .invitation-corner-ornaments {
+  display: none !important;
+}
+
+/* Ensure text legibility and avoid floral overlap across all screen sizes */
+#invitation-cover.theme-option-1 .invitation-full-container,
+#invitation-cover.theme-option-2 .invitation-full-container {
+  max-width: clamp(280px, 82vw, 440px);
+  padding: 10px 16px;
+  position: relative;
+  z-index: 10;
+  transform: translateY(-22px);
+  margin: auto;
+}
+
+#invitation-cover.theme-option-1 .invitation-crest-emblem,
+#invitation-cover.theme-option-2 .invitation-crest-emblem {
+  width: clamp(92px, 14vw, 126px);
+  height: clamp(92px, 14vw, 126px);
+  margin-bottom: 2px;
+}
+
+#invitation-cover.theme-option-1 .cover-intro-lead,
+#invitation-cover.theme-option-2 .cover-intro-lead {
+  font-size: clamp(0.66rem, 1.2vw, 0.74rem);
+  letter-spacing: 0.14em;
+  margin: 0 0 4px;
+  max-width: 350px;
+}
+
+#invitation-cover.theme-option-1 .cover-couple-names,
+#invitation-cover.theme-option-2 .cover-couple-names {
+  margin: 2px 0 4px;
+}
+
+#invitation-cover.theme-option-1 .cover-groom-name,
+#invitation-cover.theme-option-1 .cover-bride-name,
+#invitation-cover.theme-option-2 .cover-groom-name,
+#invitation-cover.theme-option-2 .cover-bride-name {
+  font-size: clamp(1.75rem, 4.2vw, 2.45rem);
+  line-height: 1.1;
+}
+
+#invitation-cover.theme-option-1 .cover-ampersand,
+#invitation-cover.theme-option-2 .cover-ampersand {
+  font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+  margin: 0 4px;
+}
+
+#invitation-cover.theme-option-1 .hero-divider,
+#invitation-cover.theme-option-2 .hero-divider {
+  margin: 4px 0 6px;
+}
+
+#invitation-cover.theme-option-1 .invitation-sub-lead,
+#invitation-cover.theme-option-2 .invitation-sub-lead {
+  font-size: clamp(0.7rem, 1.3vw, 0.8rem);
+  line-height: 1.35;
+  max-width: 330px;
+  margin: 0 auto 8px;
+}
+
+#invitation-cover.theme-option-1 .invitation-scroll-prompt,
+#invitation-cover.theme-option-2 .invitation-scroll-prompt {
+  margin-top: 4px;
+  padding: 5px 12px;
+}
+
+/* Desktop & Tablet Optimization: Centered luxury stationery canvas */
+@media (min-width: 900px) {
+  #invitation-cover.theme-option-1 .invitation-floral-art-layer,
+  #invitation-cover.theme-option-2 .invitation-floral-art-layer {
+    background-size: contain;
+    background-position: center center;
+    max-width: 660px;
+    margin: 0 auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  #invitation-cover.theme-option-1 .invitation-full-container,
+  #invitation-cover.theme-option-2 .invitation-full-container {
+    max-width: 440px;
+    transform: translateY(-8px);
+  }
+}
+
+/* ----------------------------------------------------
+   DESIGN PREVIEW SWITCHER FLOATING TOOLBAR
+   ---------------------------------------------------- */
+.design-preview-toolbar {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99999;
+  background: rgba(30, 36, 28, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(199, 167, 123, 0.5);
+  border-radius: 40px;
+  padding: 5px 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  max-width: calc(100vw - 20px);
+  transition: all 0.3s ease;
+}
+
+.preview-toolbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.preview-toolbar-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.preview-toolbar-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(199, 167, 123, 0.16);
+  border-radius: 20px;
+  border: 1px solid rgba(199, 167, 123, 0.28);
+  flex-shrink: 0;
+}
+
+.preview-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #C7A77B;
+  box-shadow: 0 0 6px #C7A77B;
+  animation: pulsePreview 1.8s infinite;
+}
+
+@keyframes pulsePreview {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+.preview-badge-text {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #E2CFB4;
+  white-space: nowrap;
+}
+
+.toolbar-section {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+.preview-tab-btn.replay-btn {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: rgba(212, 175, 55, 0.4);
+  color: #F8E8C8;
+}
+
+.preview-tab-btn.replay-btn:hover {
+  background: rgba(212, 175, 55, 0.35);
+  color: #FFF;
+}
+
+.preview-buttons {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.preview-tab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 5px 11px;
+  border-radius: 20px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.preview-tab-btn:hover {
+  color: #FFF;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.preview-tab-btn.active {
+  background: #C7A77B;
+  color: #20261E;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(199, 167, 123, 0.4);
+}
+
+.preview-tab-btn small {
+  opacity: 0.8;
+  font-size: 0.62rem;
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .design-preview-toolbar {
+    top: 8px;
+    padding: 3px 5px;
+    border-radius: 26px;
+    max-width: calc(100vw - 12px);
+  }
+  .preview-toolbar-badge {
+    padding: 3px 6px;
+  }
+  .preview-badge-text {
+    display: none;
+  }
+  .preview-tab-btn {
+    padding: 4px 7px;
+    font-size: 0.68rem;
+    gap: 3px;
+  }
+  .preview-tab-btn small {
+    display: none;
+  }
+}
+
+/* ----------------------------------------------------
+   SIDE-BY-SIDE COMPARISON MODAL
+   ---------------------------------------------------- */
+.side-by-side-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  background: #141812;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 68px 16px 36px;
+  box-sizing: border-box;
+}
+
+body.modal-open {
+  overflow: hidden !important;
+}
+
+.comparison-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1300px;
+  margin: 0 auto 20px;
+  width: 100%;
+  padding: 0 8px;
+  box-sizing: border-box;
+  color: #FAF6EE;
+}
+
+.comparison-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+  font-weight: 400;
+  color: #FAF6EE;
+  margin: 0 0 4px;
+  letter-spacing: 0.02em;
+}
+
+.comparison-subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 1.3vw, 0.82rem);
+  color: rgba(250, 246, 238, 0.68);
+  margin: 0;
+}
+
+.comparison-close-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFF;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.comparison-close-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 1300px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (max-width: 860px) {
+  .comparison-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+.comparison-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.comparison-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(199, 167, 123, 0.38);
+  border-radius: 20px;
+  padding: 5px 14px;
+  margin-bottom: 12px;
+}
+
+.badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #C7A77B;
+}
+
+.badge-name {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #C7A77B;
+}
+
+.badge-desc {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.comparison-invitation-card {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 848 / 1264;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 10px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px 24px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.comparison-card-opt1 {
+  background-color: #FBF8F2;
+  background-image: url('/wedding.invitation/assets/decorations/jony-sunny-option-1-floral-background.webp');
+}
+
+.comparison-card-opt2 {
+  background-color: #FBF9F4;
+  background-image: url('/wedding.invitation/assets/decorations/jony-sunny-option-2-floral-background.webp');
+}
+
+.comparison-invitation-card .invitation-crest-emblem {
+  width: clamp(84px, 11vw, 115px);
+  height: clamp(84px, 11vw, 115px);
+  margin-bottom: 2px;
+}
+
+.comparison-invitation-card .invitation-crest-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.comparison-invitation-card .cover-intro-lead {
+  font-size: clamp(0.62rem, 1.1vw, 0.72rem);
+  letter-spacing: 0.12em;
+  margin: 0 0 4px;
+  max-width: 320px;
+}
+
+.comparison-invitation-card .cover-couple-names {
+  margin: 2px 0 4px;
+}
+
+.comparison-invitation-card .cover-groom-name,
+.comparison-invitation-card .cover-bride-name {
+  font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+  line-height: 1.1;
+}
+
+.comparison-invitation-card .cover-ampersand {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  margin: 0 3px;
+}
+
+.comparison-invitation-card .hero-divider {
+  margin: 4px 0 5px;
+}
+
+.comparison-invitation-card .invitation-sub-lead {
+  font-size: clamp(0.66rem, 1.1vw, 0.76rem);
+  line-height: 1.35;
+  max-width: 310px;
+  margin: 0 auto 8px;
+}
+
+.comparison-invitation-card .static-prompt {
+  margin-top: 2px;
+  padding: 4px 10px;
+  font-size: 0.65rem;
+}
+
+
+/* ==========================================================================
+   LAVENDER FLORAL ENVELOPE OPENING ANIMATION & THEME
+   ========================================================================== */
+
+/* ==========================================================================
+   INDIVIDUALLY CONTAINED SECTION INVITATION PAGES (LAVENDER THEME)
+   ========================================================================== */
+
+/* Show lavender corner decorations only when theme-lavender is active */
+body.theme-lavender .lavender-floral-corners,
+body.theme-lavender .lavender-section-decor {
+  display: block;
+}
+
+body:not(.theme-lavender) .lavender-floral-corners,
+body:not(.theme-lavender) .lavender-section-decor {
+  display: none !important;
+}
+
+/* Base styling for all invitation sections in Lavender Theme */
+body.theme-lavender {
+  background-color: #EEE5F8 !important;
+  color: #432C56;
+}
+
+body.theme-lavender .invitation-page-fullbleed,
+body.theme-lavender .scratch-section-fullbleed,
+body.theme-lavender .invite-section,
+body.theme-lavender .invite-section:not(.hero-section-fullbleed):not(.scratch-section-fullbleed) {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+}
+
+/* SECTION 1: MAIN INVITATION COVER (Exact Match to Approved Reference) */
+body.theme-lavender #invitation-cover {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #EEE5F8;
+  background-image: radial-gradient(circle at 50% 50%, #FAF7FE 0%, #EFE7F8 55%, #DDCBF1 100%);
+  padding: clamp(24px, 4vh, 48px) 16px;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Hide standalone corner cutouts because jony-sunny-lavender-floral-bg.webp has complete floral artwork */
+body.theme-lavender #invitation-cover .lavender-floral-corners,
+body.theme-lavender #invitation-cover .invitation-floral-art-layer,
+body.theme-lavender #invitation-cover .invitation-page-border,
+body.theme-lavender #invitation-cover .invitation-corner-ornaments {
+  display: none !important;
+}
+
+/* Central Stationery Invitation Card */
+body.theme-lavender #invitation-cover .invitation-full-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: clamp(380px, 48vw, 660px);
+  aspect-ratio: 3 / 4;
+  background: url('/wedding.invitation/assets/decorations/jony-sunny-lavender-floral-bg.webp') center center / cover no-repeat;
+  border-radius: 14px;
+  box-shadow: 
+    0 24px 70px rgba(95, 65, 120, 0.24),
+    0 4px 18px rgba(197, 165, 109, 0.18);
+  border: 1px solid rgba(197, 165, 109, 0.38);
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(36px, 6vh, 64px) clamp(28px, 4.5vw, 56px);
+  box-sizing: border-box;
+}
+
+/* Top Header Group: Monogram Crest + Introductory Welcome */
+body.theme-lavender #invitation-cover .invitation-header-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: clamp(12px, 2.0vh, 20px);
+}
+
+/* Royal J&S Monogram Crest */
+body.theme-lavender #invitation-cover .invitation-crest-emblem {
+  width: clamp(92px, 13vw, 128px);
+  height: clamp(92px, 13vw, 128px);
+  margin: 0 auto clamp(4px, 0.8vh, 8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.theme-lavender #invitation-cover .invitation-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 10px rgba(197, 165, 109, 0.35));
+}
+
+/* Lead Welcome Text */
+body.theme-lavender #invitation-cover .cover-intro-lead {
+  font-family: var(--font-serif-primary, 'Cormorant Garamond', serif);
+  font-size: clamp(0.72rem, 1.1vw, 0.84rem);
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #3C2B42;
+  margin: 0 auto;
+  max-width: 380px;
+  font-weight: 500;
+}
+
+/* Couple Names Display */
+body.theme-lavender #invitation-cover .cover-couple-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto clamp(10px, 1.8vh, 18px);
+}
+
+body.theme-lavender #invitation-cover .cover-groom-name,
+body.theme-lavender #invitation-cover .cover-bride-name {
+  font-family: var(--font-serif-primary, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(3.2rem, 5.8vw, 4.6rem);
+  line-height: 1.04;
+  font-weight: 500;
+  color: #2F2133;
+  letter-spacing: 0.02em;
+  margin: 0;
+  text-transform: capitalize;
+}
+
+body.theme-lavender #invitation-cover .cover-ampersand {
+  font-family: var(--font-script, 'Great Vibes', cursive);
+  font-size: clamp(2.2rem, 4.2vw, 3.0rem);
+  font-style: normal;
+  font-weight: 400;
+  color: #C5A56D;
+  line-height: 0.9;
+  margin: clamp(4px, 0.7vh, 8px) 0;
+  text-shadow: 0 1px 2px rgba(197, 165, 109, 0.25);
+}
+
+/* Sacred Scripture & Blessing Block */
+body.theme-lavender #invitation-cover .invitation-blessing-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: clamp(14px, 2.4vh, 24px);
+}
+
+/* Botanical Divider with Thin Gold Lateral Lines */
+body.theme-lavender #invitation-cover .hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(140px, 26vw, 210px);
+  margin: 0 auto clamp(10px, 1.6vh, 14px);
+  gap: 12px;
+}
+
+body.theme-lavender #invitation-cover .hero-divider::before,
+body.theme-lavender #invitation-cover .hero-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(197, 165, 109, 0.65), transparent);
+}
+
+body.theme-lavender #invitation-cover .botanical-divider-icon {
+  font-size: 0.85rem;
+  color: #C5A56D;
+  line-height: 1;
+}
+
+/* Sacred Blessing Note */
+body.theme-lavender #invitation-cover .invitation-sub-lead {
+  font-family: var(--font-serif-secondary, 'EB Garamond', Georgia, serif);
+  font-style: italic;
+  font-size: clamp(1.02rem, 1.55vw, 1.22rem);
+  line-height: 1.55;
+  max-width: 500px;
+  margin: 0 auto;
+  color: #4C3C50;
+}
+
+body.theme-lavender #invitation-cover .invitation-verse-citation {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-serif-secondary, 'EB Garamond', Georgia, serif);
+  font-size: 0.85em;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: #73558D;
+  text-transform: uppercase;
+}
+
+/* Refined Scroll Prompt (Exact Match to Reference Photo) */
+body.theme-lavender #invitation-cover .invitation-scroll-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.theme-lavender #invitation-cover .invitation-scroll-prompt:hover {
+    transform: translateY(-2px);
+  }
+}
+
+body.theme-lavender #invitation-cover .invitation-scroll-prompt:active {
+  transform: scale(0.96);
+}
+
+body.theme-lavender #invitation-cover .invitation-scroll-sparkle {
+  color: #C5A56D;
+  font-size: clamp(0.85rem, 1.2vw, 1rem);
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+body.theme-lavender #invitation-cover .invitation-scroll-label {
+  font-family: var(--font-serif-primary, 'Cinzel', serif);
+  font-size: clamp(0.66rem, 1.05vw, 0.76rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #3C2B42;
+  font-weight: 600;
+}
+
+body.theme-lavender #invitation-cover .invitation-scroll-line {
+  display: block;
+  width: 1.5px;
+  height: clamp(14px, 2.2vh, 20px);
+  background: #C5A56D;
+  margin-top: 7px;
+  border-radius: 1px;
+  animation: heroLinePulse 2s ease-in-out infinite;
+}
+
+@keyframes heroLinePulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scaleY(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.15);
+  }
+}
+
+/* Mobile responsive layout for Section 1: Main Invitation Cover */
+@media (max-width: 768px) {
+  /* Full-screen edge-to-edge mobile cover container */
+  body.theme-lavender #invitation-cover {
+    width: 100% !important;
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    min-height: 100dvh !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: relative !important;
+    overflow: hidden !important;
+    touch-action: pan-y !important;
+    background-color: #FAF5EE !important;
+    background: radial-gradient(circle at 50% 50%, #FAF6F1 0%, #FAF5EE 100%) !important;
+    border: none !important;
+    box-shadow: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Hide mobile-only supplied image wrapper in favor of responsive layout */
+  body.theme-lavender #invitation-cover .mobile-supplied-cover-wrap {
+    display: none !important;
+  }
+
+  /* Hide sliced corners in favor of seamless authentic background composition */
+  body.theme-lavender #invitation-cover .lavender-floral-corners {
+    display: none !important;
+  }
+
+  /* Seamless authentic floral artwork layers blended at top & bottom */
+  body.theme-lavender #invitation-cover .invitation-floral-art-layer {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    overflow: hidden !important;
+  }
+
+  /* Top floral composition: top-left watercolor wash & top-right royal bouquet */
+  body.theme-lavender #invitation-cover .invitation-floral-art-layer::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 48% !important;
+    background: url('/wedding.invitation/assets/decorations/jony-sunny-lavender-floral-bg.webp') top center / 100% auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 68%, rgba(0,0,0,0) 100%) !important;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 68%, rgba(0,0,0,0) 100%) !important;
+    pointer-events: none !important;
+  }
+
+  /* Bottom floral composition: bottom-left rose bouquet with lavender sprig & bottom-right wash */
+  body.theme-lavender #invitation-cover .invitation-floral-art-layer::after {
+    content: '' !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 52% !important;
+    background: url('/wedding.invitation/assets/decorations/jony-sunny-lavender-floral-bg.webp') bottom center / 100% auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 68%, rgba(0,0,0,0) 100%) !important;
+    mask-image: linear-gradient(to top, rgba(0,0,0,1) 68%, rgba(0,0,0,0) 100%) !important;
+    pointer-events: none !important;
+  }
+
+  /* Hide perimeter dashed lines and glyphs on mobile cover for clean watercolor artwork */
+  body.theme-lavender #invitation-cover .invitation-page-border,
+  body.theme-lavender #invitation-cover .invitation-corner-ornaments {
+    display: none !important;
+  }
+
+  /* Full Viewport Content Container */
+  body.theme-lavender #invitation-cover .invitation-full-container {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    min-height: 100dvh !important;
+    height: auto !important;
+    touch-action: pan-y !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    padding: clamp(20px, 3.6vh, 36px) 16px clamp(12px, 2.2vh, 22px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    z-index: 10 !important;
+    box-sizing: border-box !important;
+    pointer-events: auto !important;
+  }
+
+  /* Top Header Group: Monogram Crest + Introductory Welcome */
+  body.theme-lavender #invitation-cover .invitation-header-block {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    margin: 0 auto !important;
+  }
+
+  /* Royal J&S Monogram Crest */
+  body.theme-lavender #invitation-cover .invitation-crest-emblem {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: clamp(84px, 19vw, 118px) !important;
+    height: clamp(84px, 19vw, 118px) !important;
+    margin: 0 auto clamp(1px, 0.4vh, 4px) !important;
+    flex-shrink: 0 !important;
+  }
+
+  body.theme-lavender #invitation-cover .invitation-logo-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    mix-blend-mode: multiply !important;
+    filter: contrast(1.05) brightness(0.98) !important;
+  }
+
+  /* Introduction Text */
+  body.theme-lavender #invitation-cover .cover-intro-lead {
+    display: block !important;
+    font-family: var(--font-sans) !important;
+    font-size: clamp(0.64rem, 2.1vw, 0.76rem) !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase !important;
+    line-height: 1.45 !important;
+    color: #7D6B8C !important;
+    margin: clamp(2px, 0.4vh, 5px) auto 0 !important;
+    max-width: clamp(240px, 72vw, 310px) !important;
+    font-weight: 500 !important;
+    text-align: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Couple Names */
+  body.theme-lavender #invitation-cover .cover-couple-names {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+    gap: 0px !important;
+    flex-shrink: 0 !important;
+  }
+
+  body.theme-lavender #invitation-cover .cover-groom-name,
+  body.theme-lavender #invitation-cover .cover-bride-name {
+    display: block !important;
+    font-family: var(--font-serif-primary) !important;
+    font-size: clamp(2.9rem, 10.5vw, 4.0rem) !important;
+    font-weight: 500 !important;
+    line-height: 1.02 !important;
+    color: #2D1A38 !important;
+    letter-spacing: 0.02em !important;
+    text-align: center !important;
+  }
+
+  body.theme-lavender #invitation-cover .cover-ampersand {
+    display: block !important;
+    font-family: var(--font-script) !important;
+    font-size: clamp(1.9rem, 6.2vw, 2.7rem) !important;
+    line-height: 0.85 !important;
+    color: #C5A56D !important;
+    margin: clamp(1px, 0.4vh, 4px) 0 !important;
+    text-align: center !important;
+  }
+
+  /* Sacred Scripture & Blessing Block */
+  body.theme-lavender #invitation-cover .invitation-blessing-block {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    margin: 0 auto !important;
+  }
+
+  /* Botanical Divider */
+  body.theme-lavender #invitation-cover .hero-divider {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto clamp(5px, 0.9vh, 8px) !important;
+    width: clamp(100px, 28vw, 150px) !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Sacred Blessing Text */
+  body.theme-lavender #invitation-cover .invitation-sub-lead {
+    display: block !important;
+    font-family: var(--font-serif-secondary) !important;
+    font-size: clamp(1.02rem, 3.8vw, 1.20rem) !important;
+    font-style: italic !important;
+    line-height: 1.5 !important;
+    color: #553E65 !important;
+    max-width: clamp(270px, 82vw, 360px) !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  body.theme-lavender #invitation-cover .invitation-verse-citation {
+    display: block !important;
+    margin-top: clamp(4px, 0.8vh, 7px) !important;
+    font-family: var(--font-serif-secondary) !important;
+    font-size: 0.84em !important;
+    font-style: normal !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.09em !important;
+    color: #73558D !important;
+    text-transform: uppercase !important;
+  }
+
+  /* Interactive Scroll Button */
+  body.theme-lavender #invitation-cover .invitation-scroll-prompt {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: auto !important;
+    height: auto !important;
+    margin: clamp(4px, 0.9vh, 10px) auto 0 !important;
+    padding: 6px 16px !important;
+    gap: 4px !important;
+    color: #4A3358 !important;
+    font-family: var(--font-sans) !important;
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.22em !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    background: rgba(255, 255, 255, 0.6) !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+    border: 1px solid rgba(197, 165, 109, 0.42) !important;
+    border-radius: 24px !important;
+    box-shadow: 0 2px 10px rgba(74, 51, 88, 0.08) !important;
+    z-index: 20 !important;
+    touch-action: manipulation !important;
+    flex-shrink: 0 !important;
+  }
+
+  body.theme-lavender #invitation-cover .invitation-scroll-sparkle {
+    display: inline-block !important;
+    font-size: 0.72rem !important;
+    color: #C5A56D !important;
+    opacity: 1 !important;
+  }
+
+  body.theme-lavender #invitation-cover .invitation-scroll-label {
+    display: inline-block !important;
+    font-size: 0.66rem !important;
+    letter-spacing: 0.2em !important;
+    color: #4A3358 !important;
+    opacity: 1 !important;
+  }
+
+  body.theme-lavender #invitation-cover .invitation-scroll-line {
+    display: block !important;
+    width: 1px !important;
+    height: 12px !important;
+    margin-top: 1px !important;
+    background: linear-gradient(to bottom, #C5A56D, transparent) !important;
+    opacity: 1 !important;
+  }
+}
+
+/* SECTION 2: SCRATCH TO REVEAL */
+body.theme-lavender #scratch-reveal-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #EEE5F8;
+  background-image: radial-gradient(circle at 50% 48%, #F7F2FE 0%, #EEE5F8 55%, #D8C4EC 100%);
+  padding: clamp(48px, 8vh, 88px) 16px;
+  border-top: 1px solid rgba(197, 165, 109, 0.3);
+}
+
+body.theme-lavender #scratch-reveal-section .scratch-section-header {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+}
+
+body.theme-lavender .section-title {
+  color: #73558D !important;
+  font-family: var(--font-serif-primary, 'Cinzel', serif);
+  letter-spacing: 0.04em;
+}
+
+body.theme-lavender .section-label {
+  color: #9B7CB8 !important;
+  letter-spacing: 0.22em;
+}
+
+body.theme-lavender .section-desc {
+  color: #553A6D !important;
+}
+
+body.theme-lavender .botanical-divider {
+  color: #C5A56D !important;
+}
+
+body.theme-lavender #scratch-reveal-section .scratch-card-wrapper {
+  position: relative;
+  z-index: 10;
+}
+
+body.theme-lavender .scratch-underneath-card,
+body.theme-lavender .scratch-heart-shape,
+body.theme-lavender .scratch-inner-typography,
+body.theme-lavender .scratch-canvas-overlay,
+body.theme-lavender .scratch-silk-sheen,
+body.theme-lavender .scratch-velvet-sheen,
+body.theme-lavender .scratch-foil-shimmer {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+body.theme-lavender .scratch-underneath-card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+body.theme-lavender .scratch-heart-shape {
+  background: radial-gradient(circle at 50% 35%, #FBF8FE 0%, #F0E6FB 60%, #E3D3F6 100%) !important;
+  clip-path: url(#svg-heart-clip) !important;
+  -webkit-clip-path: url(#svg-heart-clip) !important;
+  filter: drop-shadow(0 14px 28px rgba(95, 65, 120, 0.25)) !important;
+  border: none !important;
+}
+
+body.theme-lavender .scratch-tagline {
+  color: #9B7CB8 !important;
+  letter-spacing: 0.24em;
+}
+
+body.theme-lavender .scratch-day-num,
+body.theme-lavender .scratch-month-year {
+  color: #73558D !important;
+}
+
+body.theme-lavender #save-the-date-btn {
+  background: linear-gradient(135deg, #73558D 0%, #5E4176 100%) !important;
+  color: #FFFDF8 !important;
+  border: 1.5px solid #C5A56D !important;
+  box-shadow: 0 6px 20px rgba(115, 85, 141, 0.28) !important;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.theme-lavender #save-the-date-btn:hover {
+    background: linear-gradient(135deg, #8665A3 0%, #73558D 100%) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(115, 85, 141, 0.38) !important;
+  }
+}
+
+body.theme-lavender #save-the-date-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 3px 12px rgba(115, 85, 141, 0.25) !important;
+}
+
+/* SECTION 3: COUNTDOWN */
+body.theme-lavender #countdown-section {
+  background-color: #EEE5F8;
+  background-image: 
+    radial-gradient(circle at 50% 50%, #FAF6FE 0%, #EFE5F9 55%, #DEC8F0 100%);
+  padding: clamp(52px, 9vh, 92px) 16px;
+  border: none !important;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+body.theme-lavender #countdown-section .countdown-container {
+  position: relative;
+  z-index: 10;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+body.theme-lavender .countdown-circle-unit {
+  background: transparent !important;
+}
+
+body.theme-lavender .progress-ring-svg .ring-bg {
+  stroke: rgba(190, 166, 214, 0.28) !important;
+}
+
+body.theme-lavender .unit-days #ring-days-meter {
+  stroke: #73558D !important; /* Deep Lavender */
+}
+
+body.theme-lavender .unit-hours #ring-hours-meter {
+  stroke: #9B7CB8 !important; /* Mauve */
+}
+
+body.theme-lavender .unit-minutes #ring-minutes-meter {
+  stroke: #BEA6D6 !important; /* Dusty Lilac */
+}
+
+body.theme-lavender .unit-seconds #ring-seconds-meter {
+  stroke: #C5A56D !important; /* Champagne Gold */
+}
+
+body.theme-lavender .countdown-circle-num {
+  color: #73558D !important;
+  font-weight: 600;
+}
+
+body.theme-lavender .countdown-circle-label {
+  color: #9B7CB8 !important;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+/* Countdown State Panels & Dynamic Completion Styling */
+.countdown-state-panel {
+  width: 100%;
+}
+
+.countdown-state-special-day,
+.countdown-state-married {
+  animation: countdownRevealEntrance 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+body.theme-lavender .special-day-card,
+body.theme-lavender .married-card {
+  background: #F4EDFB;
+  background-image: linear-gradient(180deg, #FAF6FE 0%, #EFE5F9 100%);
+  border: 1px solid rgba(197, 165, 109, 0.40);
+  border-radius: 20px;
+  box-shadow: 0 10px 32px rgba(115, 85, 141, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  padding: clamp(28px, 4.5vh, 44px) clamp(18px, 4vw, 36px);
+  position: relative;
+  text-align: center;
+  max-width: 540px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+body.theme-lavender .countdown-state-heart-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: clamp(10px, 2vh, 16px);
+}
+
+body.theme-lavender .romantic-beating-heart-svg {
+  width: clamp(34px, 8vw, 44px);
+  height: clamp(34px, 8vw, 44px);
+  filter: drop-shadow(0 4px 12px rgba(165, 126, 204, 0.35));
+  animation: romanticHeartPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes romanticHeartPulse {
+  0% {
+    transform: scale(1);
+    filter: drop-shadow(0 2px 8px rgba(165, 126, 204, 0.25));
+  }
+  14% {
+    transform: scale(1.14);
+    filter: drop-shadow(0 4px 16px rgba(197, 165, 109, 0.45));
+  }
+  28% {
+    transform: scale(1);
+    filter: drop-shadow(0 2px 8px rgba(165, 126, 204, 0.25));
+  }
+  42% {
+    transform: scale(1.10);
+    filter: drop-shadow(0 4px 14px rgba(197, 165, 109, 0.40));
+  }
+  70% {
+    transform: scale(1);
+    filter: drop-shadow(0 2px 8px rgba(165, 126, 204, 0.25));
+  }
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 2px 8px rgba(165, 126, 204, 0.25));
+  }
+}
+
+body.theme-lavender .special-day-title {
+  font-family: var(--font-serif-primary);
+  font-size: clamp(1.85rem, 6.2vw, 2.75rem);
+  font-style: italic;
+  font-weight: 600;
+  color: #2D1A38 !important;
+  margin: 0 0 clamp(8px, 1.8vh, 14px) 0;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+
+body.theme-lavender .special-day-subtitle {
+  font-family: var(--font-serif-secondary);
+  font-size: clamp(0.95rem, 3.2vw, 1.22rem);
+  font-style: italic;
+  color: #553E65 !important;
+  margin: clamp(8px, 1.8vh, 14px) auto 0;
+  line-height: 1.6;
+  max-width: 440px;
+}
+
+body.theme-lavender .married-badge {
+  font-family: var(--font-serif-primary);
+  font-size: clamp(1.12rem, 3.8vw, 1.48rem);
+  font-style: italic;
+  font-weight: 600;
+  color: #73558D !important;
+  margin: 0 0 4px 0;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+}
+
+body.theme-lavender .married-title {
+  font-family: var(--font-serif-primary);
+  font-size: clamp(2.1rem, 7.2vw, 3.2rem);
+  font-style: italic;
+  font-weight: 700;
+  color: #2D1A38 !important;
+  margin: 0 0 clamp(8px, 1.8vh, 14px) 0;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+body.theme-lavender .married-subtitle {
+  font-family: var(--font-serif-secondary);
+  font-size: clamp(0.98rem, 3.2vw, 1.22rem);
+  font-style: italic;
+  color: #553E65 !important;
+  margin: clamp(8px, 1.8vh, 14px) auto 0;
+  line-height: 1.6;
+  max-width: 420px;
+}
+
+body.theme-lavender .countdown-message-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 220px;
+  margin: 0 auto;
+}
+
+body.theme-lavender .countdown-message-divider .divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(197, 165, 109, 0.55), transparent);
+}
+
+body.theme-lavender .countdown-message-divider .divider-flourish {
+  color: #C5A56D;
+  font-size: 0.85rem;
+}
+
+/* Celebratory Confetti Canvas */
+.countdown-confetti-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 25;
+}
+
+/* ==========================================================================
+   NEW SECTION: WEDDING SCHEDULE (Dedicated Lavender Invitation Page)
+   ========================================================================== */
+body.theme-lavender #wedding-schedule-section {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  background-color: #EEE5F8;
+  background-image: 
+    radial-gradient(circle at 50% 30%, #FAF6FE 0%, #EFE5F9 55%, #DEC8F0 100%);
+  padding: clamp(56px, 8vh, 96px) clamp(16px, 4vw, 24px);
+  border-top: 1px solid rgba(197, 165, 109, 0.35);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+body.theme-lavender .schedule-content-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+body.theme-lavender .schedule-header-block {
+  text-align: center;
+  margin-bottom: clamp(24px, 4vh, 38px);
+}
+
+body.theme-lavender .schedule-section-title {
+  color: #432C56 !important;
+  font-size: clamp(1.8rem, 4.2vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin: 0 0 8px;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+}
+
+body.theme-lavender .schedule-section-subtitle {
+  color: #73558D !important;
+  font-size: clamp(0.92rem, 1.8vw, 1.08rem);
+  font-style: italic;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+body.theme-lavender .schedule-divider {
+  margin: 14px auto 0;
+}
+
+/* Schedule Main Card / Stationery Panel */
+body.theme-lavender .schedule-main-card {
+  --time-col-w: 130px;
+  --center-col-w: 52px;
+  background: rgba(252, 249, 255, 0.92) !important;
+  border: 1.5px solid rgba(197, 165, 109, 0.45) !important;
+  border-radius: 18px;
+  box-shadow: 
+    0 16px 40px rgba(95, 65, 120, 0.14),
+    0 2px 8px rgba(197, 165, 109, 0.18) !important;
+  padding: clamp(24px, 4vw, 38px) clamp(14px, 3vw, 32px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  position: relative;
+  overflow: hidden;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+/* Wedding Schedule Stationery Panel Matching Mockup */
+body.theme-lavender .schedule-mockup-panel {
+  background: #F4EDFB;
+  background-image: linear-gradient(180deg, #F8F2FC 0%, #EFE5F8 100%);
+  border: 1px solid rgba(197, 165, 109, 0.40);
+  border-radius: 20px;
+  box-shadow: 0 10px 32px rgba(115, 85, 141, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  padding: 28px 20px 32px;
+  position: relative;
+  overflow: hidden;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+/* Mockup Header */
+body.theme-lavender .schedule-mockup-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+body.theme-lavender .schedule-mockup-title {
+  font-family: var(--font-serif-primary);
+  font-size: clamp(1.4rem, 4.5vw, 1.85rem);
+  font-style: italic;
+  font-weight: 600;
+  color: #543869 !important;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+body.theme-lavender .schedule-mockup-subtitle {
+  font-family: var(--font-serif-secondary);
+  font-size: clamp(0.78rem, 2.4vw, 0.88rem);
+  color: #7B628E !important;
+  margin: 0;
+  letter-spacing: 0.03em;
+}
+
+/* Mockup Timeline Wrap */
+body.theme-lavender .schedule-mockup-timeline-wrap {
+  position: relative;
+  width: 100%;
+  --mockup-time-w: clamp(72px, 26%, 115px);
+  --mockup-spacer-w: clamp(28px, 9%, 38px);
+}
+
+/* Winding Botanical Creeper Corridor passing between Time and Event */
+body.theme-lavender .schedule-mockup-creeper-wrapper {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: calc(var(--mockup-time-w) + var(--mockup-spacer-w) / 2);
+  width: var(--mockup-spacer-w);
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+body.theme-lavender .schedule-mockup-creeper-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+/* Base Stem & Leaves */
+body.theme-lavender .mockup-stem-base {
+  opacity: 0.70;
+  stroke-dasharray: none;
+  filter: drop-shadow(0 1px 2px rgba(115, 85, 141, 0.20));
+}
+
+body.theme-lavender .mockup-leaf {
+  filter: drop-shadow(0 1px 2px rgba(115, 85, 141, 0.18));
+}
+
+/* Active Glowing Trail (Illuminated as Heart Passes) */
+body.theme-lavender .mockup-stem-glow {
+  transition: stroke-dashoffset 0.08s linear;
+  will-change: stroke-dashoffset;
+}
+
+/* Solid Rich Purple Travelling Heart with Soft Glow Halo */
+body.theme-lavender .mockup-travelling-heart {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  z-index: 5;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 0 10px rgba(131, 91, 163, 0.85)) drop-shadow(0 3px 6px rgba(84, 56, 105, 0.35));
+}
+
+body.theme-lavender .mockup-heart-svg {
+  display: block;
+  animation: heartPulseMockup 2.2s ease-in-out infinite alternate;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@keyframes heartPulseMockup {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.06); }
+}
+
+/* Unified Rounded Lavender Cards */
+body.theme-lavender .schedule-mockup-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  z-index: 2;
+}
+
+body.theme-lavender .mockup-event-row {
+  display: flex;
+  align-items: center;
+  background: #DDD0ED;
+  background-image: linear-gradient(135deg, #E2D6F2 0%, #D8C8EC 100%);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 3px 10px rgba(115, 85, 141, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+body.theme-lavender .mockup-event-row.is-active-event {
+  background: #EFE5FA;
+  background-image: linear-gradient(135deg, #F3EAFA 0%, #E3D2F7 100%);
+  border-color: rgba(197, 165, 109, 0.80);
+  box-shadow: 0 6px 20px rgba(115, 85, 141, 0.18), 0 0 10px rgba(197, 165, 109, 0.25);
+  transform: scale(1.015);
+}
+
+body.theme-lavender .mockup-event-row.is-highlighted-event {
+  border: 1px solid rgba(197, 165, 109, 0.55);
+}
+
+body.theme-lavender .mockup-row-time {
+  width: var(--mockup-time-w);
+  flex: 0 0 var(--mockup-time-w);
+  text-align: center;
+}
+
+body.theme-lavender .mockup-time-text {
+  font-size: clamp(0.85rem, 2.7vw, 1.05rem);
+  font-weight: 600;
+  color: #4D3261 !important;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+body.theme-lavender .mockup-row-spacer {
+  width: var(--mockup-spacer-w);
+  flex: 0 0 var(--mockup-spacer-w);
+}
+
+body.theme-lavender .mockup-row-content {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+body.theme-lavender .mockup-event-title {
+  font-family: var(--font-serif-primary);
+  font-size: clamp(0.95rem, 3.2vw, 1.15rem);
+  font-weight: 600;
+  color: #38204C !important;
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+
+body.theme-lavender .mockup-event-subtitle {
+  font-family: var(--font-serif-secondary);
+  font-size: clamp(0.72rem, 2.2vw, 0.84rem);
+  color: #624874 !important;
+  margin: 3px 0 0 0;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+/* Mobile Layout Tuning for Mockup Design */
+@media (max-width: 600px) {
+  body.theme-lavender .schedule-mockup-panel {
+    padding: 20px 10px 24px;
+    border-radius: 16px;
+  }
+  body.theme-lavender .schedule-mockup-rows {
+    gap: 11px;
+  }
+  body.theme-lavender .mockup-event-row {
+    padding: 11px 10px;
+    border-radius: 12px;
+  }
+  body.theme-lavender .schedule-mockup-timeline-wrap {
+    --mockup-time-w: clamp(64px, 25%, 82px);
+    --mockup-spacer-w: clamp(24px, 8.5%, 32px);
+  }
+  body.theme-lavender .mockup-time-text {
+    font-size: clamp(0.78rem, 2.6vw, 0.90rem);
+  }
+  body.theme-lavender .mockup-event-title {
+    font-size: clamp(0.88rem, 3vw, 1.0rem);
+  }
+  body.theme-lavender .mockup-event-subtitle {
+    font-size: clamp(0.70rem, 2.1vw, 0.78rem);
+  }
+}
+
+
+/* SECTION 5: EVENT SCHEDULE */
+body.theme-lavender #event-schedule {
+  background-color: #EEE5F8;
+  background-image: radial-gradient(circle at 50% 45%, #F7F2FE 0%, #EEE5F8 60%, #DFCEF3 100%);
+  padding: clamp(52px, 9vh, 96px) 16px;
+  border-top: 1px solid rgba(197, 165, 109, 0.3);
+}
+
+body.theme-lavender #event-schedule .section-heading-block,
+body.theme-lavender #event-schedule .events-container {
+  position: relative;
+  z-index: 10;
+}
+
+body.theme-lavender .ceremony-card,
+body.theme-lavender .reception-card {
+  background: rgba(248, 243, 254, 0.88) !important;
+  border: 1.5px solid rgba(197, 165, 109, 0.45) !important;
+  box-shadow: 0 16px 36px rgba(95, 65, 120, 0.12), 0 2px 6px rgba(197, 165, 109, 0.15) !important;
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+body.theme-lavender .event-badge {
+  background: #D8C4EC !important;
+  color: #55346E !important;
+  border: 1px solid rgba(197, 165, 109, 0.4) !important;
+  font-weight: 600;
+}
+
+body.theme-lavender .event-title {
+  color: #73558D !important;
+}
+
+body.theme-lavender .event-desc {
+  color: #553A6D !important;
+}
+
+body.theme-lavender .event-directions-btn {
+  background: linear-gradient(135deg, #73558D 0%, #5E4176 100%) !important;
+  color: #FFFDF8 !important;
+  border: 1.5px solid rgba(197, 165, 109, 0.6) !important;
+  box-shadow: 0 6px 18px rgba(115, 85, 141, 0.25) !important;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.theme-lavender .event-directions-btn:hover {
+    background: linear-gradient(135deg, #C5A56D 0%, #B39155 100%) !important;
+    color: #3E2910 !important;
+    border-color: #C5A56D !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(197, 165, 109, 0.35) !important;
+  }
+}
+
+body.theme-lavender .event-directions-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 3px 10px rgba(115, 85, 141, 0.25) !important;
+}
+
+/* SECTION 5: PHOTO GALLERY */
+body.theme-lavender #photo-gallery {
+  background-color: #EFE6FA;
+  background-image: radial-gradient(circle at 50% 50%, #F8F3FE 0%, #EEE5F8 60%, #D8C4EC 100%);
+  padding: clamp(52px, 9vh, 96px) 16px;
+  border-top: 1px solid rgba(197, 165, 109, 0.3);
+}
+
+body.theme-lavender #photo-gallery .section-heading-block,
+body.theme-lavender #photo-gallery .gallery-grid {
+  position: relative;
+  z-index: 10;
+}
+
+body.theme-lavender .gallery-card {
+  border: 1.5px solid rgba(197, 165, 109, 0.45) !important;
+  box-shadow: 0 12px 28px rgba(95, 65, 120, 0.16) !important;
+  border-radius: 12px;
+}
+
+/* SECTION 6: CLOSING SECTION (Complete Lavender Redesign - ZERO Green) */
+body.theme-lavender #closing-section {
+  background-color: #EEE5F8 !important;
+  background-image: radial-gradient(circle at 50% 50%, #FAF7FE 0%, #EEE5F8 55%, #D8C4EC 100%) !important;
+  padding: clamp(60px, 9vh, 100px) 16px clamp(60px, 9vh, 100px);
+  border-top: 1px solid rgba(197, 165, 109, 0.3);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.theme-lavender .closing-card-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: clamp(340px, 86vw, 680px);
+  margin: 0 auto;
+}
+
+body.theme-lavender .closing-stationery-card {
+  background: rgba(246, 240, 254, 0.94);
+  border: 1.5px solid rgba(197, 165, 109, 0.5);
+  border-radius: 18px;
+  box-shadow: 
+    0 20px 54px rgba(115, 85, 141, 0.2),
+    0 4px 16px rgba(197, 165, 109, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-align: center;
+  padding: clamp(36px, 6vh, 56px) clamp(24px, 5vw, 52px);
+  box-sizing: border-box;
+}
+
+body.theme-lavender .closing-monogram {
+  display: block;
+  font-size: clamp(2.6rem, 5.5vw, 3.8rem);
+  color: #C5A56D;
+  line-height: 1;
+  margin-bottom: clamp(6px, 1.2vh, 12px);
+  text-shadow: 0 1px 3px rgba(197, 165, 109, 0.3);
+}
+
+body.theme-lavender .closing-heading {
+  font-family: var(--font-serif-primary, 'Cinzel', serif);
+  font-size: clamp(1.8rem, 3.8vw, 2.6rem);
+  font-weight: 500;
+  color: #73558D !important;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  margin: 0 0 4px;
+  text-shadow: none !important;
+}
+
+body.theme-lavender .closing-message-text {
+  font-family: var(--font-serif-secondary, 'Playfair Display', Georgia, serif);
+  font-size: clamp(0.92rem, 1.5vw, 1.1rem);
+  line-height: 1.7;
+  color: #3C2B42 !important;
+  max-width: 520px;
+  margin: 0 auto clamp(20px, 3vh, 32px);
+  text-shadow: none !important;
+}
+
+body.theme-lavender .closing-signature-text {
+  font-family: var(--font-script, cursive);
+  font-size: clamp(2.0rem, 4vw, 2.8rem);
+  line-height: 1.1;
+  color: #55346E !important;
+  margin: 0 0 clamp(8px, 1.4vh, 14px);
+  text-shadow: none !important;
+}
+
+body.theme-lavender .closing-family-hosts {
+  font-family: var(--font-serif-primary, 'Cinzel', serif);
+  font-size: clamp(0.72rem, 1.2vw, 0.84rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #73558D !important;
+  margin: 0;
+  text-shadow: none !important;
+}
+
+/* Hide legacy green elements in lavender theme */
+body.theme-lavender .closing-landscape-wrapper,
+body.theme-lavender .closing-garden-art,
+body.theme-lavender .closing-card-overlay {
+  display: none !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE CORNER DECORATIONS FOR CONTAINED SECTIONS
+   ========================================================================== */
+
+.lavender-floral-corners,
+.lavender-section-decor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.lavender-corner-item {
+  position: absolute;
+  pointer-events: none;
+  background-size: contain;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+
+/* Top-Right Floral Bouquet (Anemone, Lilac Roses, Eucalyptus, Gold Geometric) */
+.lavender-corner-tr {
+  top: 0;
+  right: 0;
+  width: clamp(140px, 14vw, 230px);
+  aspect-ratio: 448 / 460;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-top-right.webp');
+  background-position: top right;
+}
+
+/* Bottom-Left Floral Bouquet (Roses, Anemone, Lavender Sprigs) */
+.lavender-corner-bl {
+  bottom: 0;
+  left: 0;
+  width: clamp(140px, 14vw, 230px);
+  aspect-ratio: 440 / 454;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-bottom-left.webp');
+  background-position: bottom left;
+}
+
+/* Top-Left Watercolor Wash & Gold Dust */
+.lavender-corner-tl {
+  top: 0;
+  left: 0;
+  width: clamp(110px, 11vw, 180px);
+  aspect-ratio: 320 / 380;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-wash-top-left.webp');
+  background-position: top left;
+  opacity: 0.9;
+}
+
+/* Bottom-Right Watercolor Wash & Gold Dust */
+.lavender-corner-br {
+  bottom: 0;
+  right: 0;
+  width: clamp(110px, 11vw, 180px);
+  aspect-ratio: 318 / 384;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-wash-bottom-right.webp');
+  background-position: bottom right;
+  opacity: 0.9;
+}
+
+/* Mobile responsive corner scaling */
+@media (max-width: 768px) {
+  .lavender-corner-tr {
+    width: clamp(120px, 30vw, 190px);
+  }
+  .lavender-corner-bl {
+    width: clamp(120px, 30vw, 190px);
+  }
+  .lavender-corner-tl {
+    width: clamp(100px, 25vw, 150px);
+  }
+  .lavender-corner-br {
+    width: clamp(100px, 25vw, 150px);
+  }
+  
+
+}
+
+
+/* 1. Lavender Envelope Fullscreen Overlay */
+.lavender-envelope-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #FDFBF8 0%, #F5EEF9 55%, #EDE2F2 100%);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lavender-envelope-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.7) 0%, rgba(230, 218, 238, 0.4) 100%);
+  pointer-events: none;
+}
+
+/* Skip Intro Button */
+.lavender-skip-intro-btn {
+  position: absolute;
+  bottom: clamp(18px, 3vh, 32px);
+  right: clamp(16px, 3vw, 32px);
+  z-index: 10005;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(199, 167, 123, 0.45);
+  color: #7A5B96;
+  font-family: var(--font-serif-secondary);
+  font-size: clamp(0.72rem, 1.4vw, 0.85rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(80, 60, 100, 0.12);
+  transition: all 0.25s ease;
+}
+
+.lavender-skip-intro-btn:hover {
+  background: rgba(255, 255, 255, 1);
+  color: #563375;
+  border-color: #D4AF37;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(80, 60, 100, 0.2);
+}
+
+/* 2. 3D Perspective Stage */
+.lavender-envelope-stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  perspective: 1400px;
+  -webkit-perspective: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lavender-interactive-envelope {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+}
+
+.lavender-envelope-packet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-shadow: inset 0 0 100px rgba(110, 80, 130, 0.08);
+}
+
+/* 3. Inside Lining & Pattern */
+.lavender-inside-lining {
+  position: absolute;
+  inset: 0;
+  background: #F8F3FA;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.lavender-lining-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(175, 140, 195, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.8;
+}
+
+/* 4. Sliding Lavender Floral Card (Phase 3) */
+.lavender-sliding-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 25%);
+  width: clamp(280px, 64vw, 460px);
+  max-height: 82vh;
+  z-index: 4;
+  transition: transform 1.7s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.01s 0.6s;
+  pointer-events: none;
+}
+
+.lavender-card-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(65, 45, 85, 0.32), 0 2px 10px rgba(212, 175, 55, 0.28);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  background: #FFFDFB;
+}
+
+.lavender-card-artwork {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.lavender-card-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.3) 0%, transparent 45%, rgba(212, 175, 55, 0.15) 100%);
+  pointer-events: none;
+}
+
+/* Phase 3 & 4 Card Glide Animations */
+.lavender-phase-3-card .lavender-sliding-card {
+  transform: translate(-50%, -55%);
+  z-index: 7;
+}
+
+.lavender-phase-4-transition .lavender-sliding-card {
+  transform: translate(-50%, -52%) scale(1.05);
+  z-index: 7;
+  transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@media (max-width: 600px) {
+  .lavender-sliding-card {
+    width: clamp(280px, 84vw, 360px);
+    transform: translate(-50%, 20%);
+  }
+  .lavender-phase-3-card .lavender-sliding-card {
+    transform: translate(-50%, -68%);
+  }
+  .lavender-phase-4-transition .lavender-sliding-card {
+    transform: translate(-50%, -65%) scale(1.04);
+  }
+}
+
+/* 5. Inner Warm Glow */
+.lavender-inner-glow {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.6);
+  width: 60vw;
+  height: 60vh;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 245, 220, 0.95) 0%, rgba(240, 225, 255, 0.5) 45%, transparent 75%);
+  opacity: 0;
+  z-index: 3;
+  pointer-events: none;
+  filter: blur(28px);
+  transition: opacity 1.6s ease, transform 2s ease;
+}
+
+.lavender-phase-2-flap .lavender-inner-glow {
+  opacity: 0.85;
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.lavender-phase-4-transition .lavender-inner-glow {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(2.2);
+}
+
+/* 6. Side Flaps */
+.lavender-side-flaps {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* 7. Bottom Flap */
+.lavender-bottom-flap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* 8. Top Flap with 3D Fold Hinge */
+.lavender-top-flap-hinge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 56%;
+  z-index: 10;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 1.7s cubic-bezier(0.38, 0, 0.22, 1), z-index 0.01s 0.85s;
+}
+
+.lavender-phase-2-flap .lavender-top-flap-hinge {
+  transform: rotateX(180deg);
+  z-index: 2; /* Tucks naturally behind back pocket once past 90 degrees */
+}
+
+.lavender-top-flap-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.lavender-flap-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.lavender-flap-face.flap-face-front {
+  z-index: 2;
+}
+
+.lavender-top-flap-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lavender-flap-face.flap-face-back {
+  transform: rotateX(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lavender-top-flap-svg-back {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lavender-flap-back-flourish {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-serif-secondary);
+  font-size: 1.6rem;
+  color: #B496C3;
+  opacity: 0.75;
+}
+
+/* 9. Royal J&S Wax Seal */
+.lavender-wax-seal {
+  position: absolute;
+  bottom: -38px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(68px, 14vw, 86px);
+  height: clamp(68px, 14vw, 86px);
+  border-radius: 50%;
+  z-index: 15;
+  transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s ease 0.3s;
+}
+
+.lavender-seal-aura {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.6) 0%, rgba(190, 150, 215, 0) 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.7s ease;
+  transform: scale(0.8);
+}
+
+.lavender-phase-1-seal .lavender-wax-seal {
+  transform: translateX(-50%) translateZ(35px) scale(1.12);
+  opacity: 0;
+}
+
+.lavender-phase-1-seal .lavender-seal-aura {
+  opacity: 1;
+  transform: scale(1.4);
+}
+
+.lavender-seal-rim {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 32%, #FBE9C4 0%, #D4AF37 55%, #9B751D 100%);
+  box-shadow: 
+    0 10px 28px rgba(80, 55, 100, 0.32),
+    0 2px 8px rgba(212, 175, 55, 0.5),
+    inset 0 2px 5px rgba(255, 255, 255, 0.8),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5px;
+  box-sizing: border-box;
+}
+
+.lavender-seal-core {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #FAF4FC 65%, #EADDF2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 5px rgba(110, 80, 130, 0.22);
+}
+
+.lavender-seal-crest-img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(80, 50, 100, 0.2));
+}
+
+/* 10. Ambient Light Bloom (Phase 4) */
+.lavender-light-bloom {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 252, 245, 0.96) 0%, rgba(246, 238, 252, 0.85) 60%, rgba(255, 255, 255, 0.98) 100%);
+  opacity: 0;
+  z-index: 20;
+  pointer-events: none;
+  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lavender-phase-4-transition .lavender-light-bloom {
+  opacity: 0.92;
+}
+
+/* 11. Interactive Prompt */
+.lavender-prompt-container {
+  position: absolute;
+  bottom: clamp(24px, 5vh, 48px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+
+.lavender-phase-1-seal .lavender-prompt-container,
+.lavender-phase-2-flap .lavender-prompt-container {
+  opacity: 0;
+  transform: translateX(-50%) translateY(10px);
+}
+
+.lavender-tap-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  box-shadow: 
+    0 8px 24px rgba(95, 70, 120, 0.16),
+    0 2px 6px rgba(212, 175, 55, 0.2);
+  animation: lavenderPillPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes lavenderPillPulse {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 8px 24px rgba(95, 70, 120, 0.16), 0 2px 6px rgba(212, 175, 55, 0.2);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(95, 70, 120, 0.24), 0 3px 10px rgba(212, 175, 55, 0.35);
+  }
+}
+
+.lavender-sparkle {
+  color: #D4AF37;
+  font-size: 0.85rem;
+}
+
+.lavender-prompt-text {
+  font-family: var(--font-serif-secondary);
+  font-size: clamp(0.78rem, 1.6vw, 0.92rem);
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  color: #563375;
+}
+
+.lavender-prompt-caption {
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 1.4vw, 0.82rem);
+  letter-spacing: 0.08em;
+  color: rgba(95, 70, 115, 0.75);
+  margin: 0;
+}
+
+/* Quick Fade Out (Skip Intro or End of Sequence) */
+.lavender-fade-out-quick {
+  opacity: 0 !important;
+  transition: opacity 0.35s ease !important;
+}
+
+.lavender-phase-4-transition {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.3s cubic-bezier(0.4, 0, 0.2, 1) 0.1s, visibility 1.3s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .lavender-envelope-overlay {
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+  }
+  .lavender-top-flap-hinge,
+  .lavender-sliding-card,
+  .lavender-wax-seal {
+    transition: none !important;
+  }
+  .lavender-tap-pill {
+    animation: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .lavender-corner-tr {
+    width: clamp(90px, 20vw, 140px);
+  }
+  .lavender-corner-bl {
+    width: clamp(90px, 20vw, 140px);
+  }
+  .lavender-corner-tl {
+    width: clamp(80px, 18vw, 120px);
+  }
+  .lavender-corner-br {
+    width: clamp(80px, 18vw, 120px);
+  }
+  body.theme-lavender #event-schedule {
+    padding-bottom: clamp(100px, 22vw, 150px) !important;
+  }
+  body.theme-lavender #closing-section {
+    padding-bottom: clamp(80px, 18vw, 130px) !important;
+  }
+  body.theme-lavender #invitation-cover {
+    padding-bottom: clamp(80px, 18vw, 130px) !important;
+  }
+}
+
+
+/* ==========================================================================
+   MOBILE-FIRST INVITATION ARCHITECTURE & UNIQUE FLORAL COMPOSITIONS
+   ========================================================================== */
+
+/* Universal Double Border Inset for Every Page */
+body.theme-lavender .invitation-page-border {
+  display: block !important;
+  position: absolute;
+  inset: clamp(10px, 2.5vw, 16px);
+  border: 1.5px solid rgba(197, 165, 109, 0.45);
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+body.theme-lavender .invitation-page-inner-border {
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed rgba(197, 165, 109, 0.32);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+body.theme-lavender .invitation-corner-ornaments {
+  display: block !important;
+  position: absolute;
+  inset: clamp(10px, 2.5vw, 16px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+body.theme-lavender .corner-ornament {
+  position: absolute;
+  color: #C5A56D;
+  font-size: 0.72rem;
+  opacity: 0.85;
+  line-height: 1;
+}
+
+body.theme-lavender .corner-top-left { top: 8px; left: 8px; }
+body.theme-lavender .corner-top-right { top: 8px; right: 8px; }
+body.theme-lavender .corner-bottom-left { bottom: 8px; left: 8px; }
+body.theme-lavender .corner-bottom-right { bottom: 8px; right: 8px; }
+
+/* Universal Floral Decor Container */
+body.theme-lavender .lavender-section-decor,
+body.theme-lavender .lavender-floral-corners {
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+body.theme-lavender .lavender-corner-item {
+  display: block !important;
+  position: absolute;
+  pointer-events: none;
+  background-size: contain;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   UNIQUE COMPOSITION 1: MAIN INVITATION COVER (Lush Diagonal Framing)
+   -------------------------------------------------------------------------- */
+.decor-comp-cover .lavender-corner-tr {
+  top: 0;
+  right: 0;
+  width: clamp(130px, 34vw, 210px);
+  aspect-ratio: 448 / 460;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-top-right.webp');
+  background-position: top right;
+  opacity: 0.95;
+}
+
+.decor-comp-cover .lavender-corner-bl {
+  bottom: 0;
+  left: 0;
+  width: clamp(130px, 34vw, 210px);
+  aspect-ratio: 440 / 454;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-bottom-left.webp');
+  background-position: bottom left;
+  opacity: 0.95;
+}
+
+.decor-comp-cover .lavender-corner-tl {
+  top: 0;
+  left: 0;
+  width: clamp(110px, 28vw, 170px);
+  aspect-ratio: 320 / 380;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-wash-top-left.webp');
+  background-position: top left;
+  opacity: 0.9;
+}
+
+.decor-comp-cover .lavender-corner-br {
+  bottom: 0;
+  right: 0;
+  width: clamp(110px, 28vw, 170px);
+  aspect-ratio: 318 / 384;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-wash-bottom-right.webp');
+  background-position: bottom right;
+  opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   UNIQUE COMPOSITION 2: SCRATCH TO REVEAL (Inverted Diagonal Bouquet)
+   -------------------------------------------------------------------------- */
+.decor-comp-scratch .lavender-corner-tl {
+  top: 0;
+  left: 0;
+  width: clamp(135px, 34vw, 210px);
+  aspect-ratio: 440 / 454;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-bottom-left.webp');
+  background-position: top left;
+  transform: scale(1, -1);
+  opacity: 0.95;
+}
+
+.decor-comp-scratch .lavender-corner-br {
+  bottom: 0;
+  right: 0;
+  width: clamp(135px, 34vw, 210px);
+  aspect-ratio: 448 / 460;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-top-right.webp');
+  background-position: bottom right;
+  transform: scale(-1, -1);
+  opacity: 0.95;
+}
+
+.decor-comp-scratch .lavender-corner-tr {
+  top: 0;
+  right: 0;
+  width: clamp(110px, 28vw, 170px);
+  aspect-ratio: 320 / 380;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-wash-top-left.webp');
+  background-position: top right;
+  transform: scaleX(-1);
+  opacity: 0.9;
+}
+
+.decor-comp-scratch .lavender-corner-bl {
+  bottom: 0;
+  left: 0;
+  width: clamp(110px, 28vw, 170px);
+  aspect-ratio: 318 / 384;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-wash-bottom-right.webp');
+  background-position: bottom left;
+  transform: scaleX(-1);
+  opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   UNIQUE COMPOSITION 3: COUNTDOWN (Symmetrical Top Canopy)
+   -------------------------------------------------------------------------- */
+.decor-comp-countdown .lavender-corner-tl {
+  top: 0;
+  left: 0;
+  width: clamp(135px, 34vw, 210px);
+  aspect-ratio: 448 / 460;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-top-right.webp');
+  background-position: top left;
+  transform: scaleX(-1);
+  opacity: 0.95;
+}
+
+.decor-comp-countdown .lavender-corner-tr {
+  top: 0;
+  right: 0;
+  width: clamp(135px, 34vw, 210px);
+  aspect-ratio: 448 / 460;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-top-right.webp');
+  background-position: top right;
+  opacity: 0.95;
+}
+
+.decor-comp-countdown .lavender-corner-bl {
+  bottom: 0;
+  left: 0;
+  width: clamp(120px, 30vw, 190px);
+  aspect-ratio: 440 / 454;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-bottom-left.webp');
+  background-position: bottom left;
+  opacity: 0.95;
+}
+
+.decor-comp-countdown .lavender-corner-br {
+  bottom: 0;
+  right: 0;
+  width: clamp(120px, 30vw, 190px);
+  aspect-ratio: 440 / 454;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-bottom-left.webp');
+  background-position: bottom right;
+  transform: scaleX(-1);
+  opacity: 0.95;
+}
+
+.decor-comp-countdown .countdown-ambient-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: 
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.45) 0%, transparent 60%),
+    radial-gradient(circle at 30% 25%, rgba(197, 165, 109, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 70% 75%, rgba(197, 165, 109, 0.08) 0%, transparent 40%);
+  opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   UNIQUE COMPOSITION 3B: WEDDING SCHEDULE (Balanced Cathedral Floral Canopy)
+   -------------------------------------------------------------------------- */
+.decor-comp-schedule .lavender-corner-tl {
+  top: 0;
+  left: 0;
+  width: clamp(130px, 32vw, 200px);
+  aspect-ratio: 448 / 460;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-top-right.webp');
+  background-position: top left;
+  transform: scaleX(-1);
+  opacity: 0.95;
+}
+
+.decor-comp-schedule .lavender-corner-tr {
+  top: 0;
+  right: 0;
+  width: clamp(130px, 32vw, 200px);
+  aspect-ratio: 448 / 460;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-top-right.webp');
+  background-position: top right;
+  opacity: 0.95;
+}
+
+.decor-comp-schedule .lavender-corner-bl {
+  bottom: 0;
+  left: 0;
+  width: clamp(120px, 28vw, 180px);
+  aspect-ratio: 440 / 454;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-bottom-left.webp');
+  background-position: bottom left;
+  opacity: 0.95;
+}
+
+.decor-comp-schedule .lavender-corner-br {
+  bottom: 0;
+  right: 0;
+  width: clamp(120px, 28vw, 180px);
+  aspect-ratio: 440 / 454;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-bottom-left.webp');
+  background-position: bottom right;
+  transform: scaleX(-1);
+  opacity: 0.95;
+}
+
+/* --------------------------------------------------------------------------
+   UNIQUE COMPOSITION 4: CEREMONY PAGE (Left-Heavy Sacred Garland)
+   -------------------------------------------------------------------------- */
+.decor-comp-ceremony .lavender-corner-tl {
+  top: 0;
+  left: 0;
+  width: clamp(135px, 35vw, 215px);
+  aspect-ratio: 440 / 454;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-bottom-left.webp');
+  background-position: top left;
+  transform: scale(1, -1);
+  opacity: 0.95;
+}
+
+.decor-comp-ceremony .lavender-corner-bl {
+  bottom: 0;
+  left: 0;
+  width: clamp(135px, 35vw, 215px);
+  aspect-ratio: 440 / 454;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-bottom-left.webp');
+  background-position: bottom left;
+  opacity: 0.95;
+}
+
+.decor-comp-ceremony .lavender-corner-tr {
+  top: 0;
+  right: 0;
+  width: clamp(110px, 28vw, 170px);
+  aspect-ratio: 320 / 380;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-wash-top-left.webp');
+  background-position: top right;
+  transform: scaleX(-1);
+  opacity: 0.9;
+}
+
+.decor-comp-ceremony .lavender-corner-br {
+  bottom: 0;
+  right: 0;
+  width: clamp(110px, 28vw, 170px);
+  aspect-ratio: 318 / 384;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-wash-bottom-right.webp');
+  background-position: bottom right;
+  opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   UNIQUE COMPOSITION 5: RECEPTION PAGE (Right-Heavy Celebration Garland)
+   -------------------------------------------------------------------------- */
+.decor-comp-reception .lavender-corner-tr {
+  top: 0;
+  right: 0;
+  width: clamp(135px, 35vw, 215px);
+  aspect-ratio: 448 / 460;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-top-right.webp');
+  background-position: top right;
+  opacity: 0.95;
+}
+
+.decor-comp-reception .lavender-corner-br {
+  bottom: 0;
+  right: 0;
+  width: clamp(135px, 35vw, 215px);
+  aspect-ratio: 440 / 454;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-bottom-left.webp');
+  background-position: bottom right;
+  transform: scaleX(-1);
+  opacity: 0.95;
+}
+
+.decor-comp-reception .lavender-corner-tl {
+  top: 0;
+  left: 0;
+  width: clamp(110px, 28vw, 170px);
+  aspect-ratio: 320 / 380;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-wash-top-left.webp');
+  background-position: top left;
+  opacity: 0.9;
+}
+
+.decor-comp-reception .lavender-corner-bl {
+  bottom: 0;
+  left: 0;
+  width: clamp(110px, 28vw, 170px);
+  aspect-ratio: 318 / 384;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-wash-bottom-right.webp');
+  background-position: bottom left;
+  transform: scaleX(-1);
+  opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   UNIQUE COMPOSITION 6: PHOTO GALLERY (Balanced Frame)
+   -------------------------------------------------------------------------- */
+.decor-comp-gallery .lavender-corner-tr {
+  top: 0;
+  right: 0;
+  width: clamp(125px, 32vw, 195px);
+  aspect-ratio: 448 / 460;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-top-right.webp');
+  background-position: top right;
+  opacity: 0.95;
+}
+
+.decor-comp-gallery .lavender-corner-bl {
+  bottom: 0;
+  left: 0;
+  width: clamp(125px, 32vw, 195px);
+  aspect-ratio: 440 / 454;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-bottom-left.webp');
+  background-position: bottom left;
+  opacity: 0.95;
+}
+
+.decor-comp-gallery .lavender-corner-tl {
+  top: 0;
+  left: 0;
+  width: clamp(105px, 26vw, 160px);
+  aspect-ratio: 320 / 380;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-wash-top-left.webp');
+  background-position: top left;
+  opacity: 0.9;
+}
+
+.decor-comp-gallery .lavender-corner-br {
+  bottom: 0;
+  right: 0;
+  width: clamp(105px, 26vw, 160px);
+  aspect-ratio: 318 / 384;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-wash-bottom-right.webp');
+  background-position: bottom right;
+  opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   UNIQUE COMPOSITION 7: CLOSING SECTION (Grand Finale)
+   -------------------------------------------------------------------------- */
+.decor-comp-closing .lavender-corner-tr {
+  top: 0;
+  right: 0;
+  width: clamp(130px, 34vw, 210px);
+  aspect-ratio: 448 / 460;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-top-right.webp');
+  background-position: top right;
+  opacity: 0.95;
+}
+
+.decor-comp-closing .lavender-corner-bl {
+  bottom: 0;
+  left: 0;
+  width: clamp(130px, 34vw, 210px);
+  aspect-ratio: 440 / 454;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-corner-bottom-left.webp');
+  background-position: bottom left;
+  opacity: 0.95;
+}
+
+.decor-comp-closing .lavender-corner-tl {
+  top: 0;
+  left: 0;
+  width: clamp(110px, 28vw, 170px);
+  aspect-ratio: 320 / 380;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-wash-top-left.webp');
+  background-position: top left;
+  opacity: 0.9;
+}
+
+.decor-comp-closing .lavender-corner-br {
+  bottom: 0;
+  right: 0;
+  width: clamp(110px, 28vw, 170px);
+  aspect-ratio: 318 / 384;
+  background-image: url('/wedding.invitation/assets/decorations/lavender-wash-bottom-right.webp');
+  background-position: bottom right;
+  opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   CEREMONY & RECEPTION SEPARATE INVITATION PAGES
+   -------------------------------------------------------------------------- */
+body.theme-lavender #ceremony-section,
+body.theme-lavender #reception-section {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #EEE5F8 !important;
+  background-image: radial-gradient(circle at 50% 50%, #FAF7FE 0%, #EEE5F8 55%, #D8C4EC 100%) !important;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: clamp(40px, 6vh, 64px) clamp(16px, 4vw, 24px);
+  border-top: 1px solid rgba(197, 165, 109, 0.3);
+}
+
+body.theme-lavender .page-invitation-card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: clamp(320px, 88vw, 540px);
+  margin: 0 auto;
+  background: rgba(246, 240, 254, 0.94);
+  border: 1.5px solid rgba(197, 165, 109, 0.5);
+  border-radius: 18px;
+  box-shadow: 
+    0 18px 48px rgba(115, 85, 141, 0.18),
+    0 4px 14px rgba(197, 165, 109, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: clamp(28px, 4.5vh, 44px) clamp(18px, 4.5vw, 32px);
+  box-sizing: border-box;
+  text-align: center;
+}
+
+body.theme-lavender .page-invitation-card .event-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  font-family: var(--font-serif-primary, 'Cinzel', serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: 20px;
+  margin-bottom: 8px;
+  background: #D8C4EC;
+  color: #55346E;
+  border: 1px solid rgba(197, 165, 109, 0.4);
+}
+
+body.theme-lavender .page-invitation-card .event-title {
+  font-family: var(--font-serif-primary, 'Cinzel', serif);
+  font-size: clamp(1.6rem, 4.2vw, 2.2rem);
+  font-weight: 500;
+  color: #73558D;
+  margin: 0 0 6px;
+  line-height: 1.2;
+}
+
+body.theme-lavender .page-invitation-card .event-description {
+  font-family: var(--font-serif-secondary, Georgia, serif);
+  font-size: clamp(0.86rem, 2.2vw, 0.98rem);
+  color: #432C56;
+  line-height: 1.55;
+  margin: 0 auto clamp(14px, 2.5vh, 22px);
+  max-width: 440px;
+}
+
+body.theme-lavender .page-invitation-card .event-details-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.8vh, 16px);
+  margin-bottom: clamp(16px, 2.8vh, 24px);
+  text-align: left;
+}
+
+body.theme-lavender .page-invitation-card .event-detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(197, 165, 109, 0.25);
+}
+
+body.theme-lavender .page-invitation-card .detail-icon {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+body.theme-lavender .page-invitation-card .detail-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+body.theme-lavender .page-invitation-card .detail-label {
+  font-family: var(--font-serif-primary, 'Cinzel', serif);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #73558D;
+}
+
+body.theme-lavender .page-invitation-card .detail-value {
+  font-family: var(--font-serif-secondary, Georgia, serif);
+  font-size: clamp(0.92rem, 2.2vw, 1.05rem);
+  color: #2D1A38;
+}
+
+body.theme-lavender .page-invitation-card .time-highlight {
+  color: #55346E;
+  font-weight: 600;
+}
+
+body.theme-lavender .page-invitation-card .detail-sub {
+  font-size: 0.8rem;
+  color: #5A4465;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+body.theme-lavender .page-invitation-card .event-action-wrap {
+  margin-top: 8px;
+}
+
+body.theme-lavender .page-invitation-card .event-directions-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  font-family: var(--font-serif-primary, 'Cinzel', serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #73558D 0%, #55346E 100%);
+  color: #FFFDF8;
+  border: 1.5px solid rgba(197, 165, 109, 0.6);
+  box-shadow: 0 6px 18px rgba(115, 85, 141, 0.25);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+body.theme-lavender .page-invitation-card .event-directions-btn:hover {
+  background: linear-gradient(135deg, #C5A56D 0%, #B39155 100%);
+  color: #2D1A38;
+  border-color: #C5A56D;
+  box-shadow: 0 8px 24px rgba(197, 165, 109, 0.35);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   COUNTDOWN MOBILE-FIRST RING SIZING & SPACING
+   -------------------------------------------------------------------------- */
+body.theme-lavender #countdown-section {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+body.theme-lavender .countdown-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: clamp(320px, 90vw, 680px);
+  margin: 0 auto;
+  padding: clamp(20px, 3vh, 36px) clamp(12px, 3vw, 24px);
+  box-sizing: border-box;
+}
+
+body.theme-lavender .countdown-rings-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(8px, 2.5vw, 24px);
+  width: 100%;
+  align-items: center;
+  justify-items: center;
+}
+
+body.theme-lavender .countdown-circle-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: clamp(68px, 19vw, 110px);
+}
+
+body.theme-lavender .circle-graphic-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.theme-lavender .countdown-circle-num {
+  font-size: clamp(1.2rem, 3.8vw, 2.0rem);
+  font-weight: 600;
+  color: #3C234E;
+}
+
+body.theme-lavender .countdown-circle-label {
+  font-size: clamp(0.55rem, 1.6vw, 0.72rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #73558D;
+  margin-top: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   PHOTO GALLERY MOBILE-FIRST SIZING
+   -------------------------------------------------------------------------- */
+body.theme-lavender #photo-gallery {
+  padding: clamp(48px, 7vh, 80px) clamp(16px, 4vw, 32px);
+}
+
+body.theme-lavender .gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(20px, 3.5vh, 32px);
+  width: 100%;
+  max-width: clamp(320px, 88vw, 420px);
+  margin: 0 auto;
+  justify-content: center;
+}
+
+@media (min-width: 769px) {
+  body.theme-lavender .gallery-grid {
+    grid-template-columns: repeat(2, minmax(280px, 400px));
+    max-width: 860px;
+    gap: 32px;
+    justify-content: center;
+  }
+}
+
+body.theme-lavender .gallery-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(197, 165, 109, 0.45);
+  box-shadow: 0 14px 34px rgba(95, 65, 120, 0.18);
+  aspect-ratio: 4 / 5;
+  background: #EFE6FA;
+}
+
+body.theme-lavender .gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* Ensure mobile-only supplied image wrapper is hidden everywhere in favor of responsive layout */
+.mobile-supplied-cover-wrap {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   COUNTDOWN HEADER: ENTWINED WEDDING RINGS & CHRISTIAN WEDDING SCRIPTURE
+   -------------------------------------------------------------------------- */
+body.theme-lavender .countdown-header-block {
+  text-align: center;
+  margin-bottom: clamp(16px, 3vh, 26px);
+  position: relative;
+  z-index: 5;
+}
+
+body.theme-lavender .countdown-rings-graphic-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto clamp(6px, 1.5vh, 12px);
+  width: clamp(84px, 18vw, 112px);
+  height: auto;
+}
+
+body.theme-lavender .wedding-rings-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 3px 12px rgba(180, 145, 85, 0.28));
+  animation: ringsGentleFloat 5s ease-in-out infinite;
+}
+
+body.theme-lavender .ring-sparkle-star {
+  transform-origin: 84px 21px;
+  animation: gemSparklePulse 3.5s ease-in-out infinite;
+}
+
+body.theme-lavender .ring-solitaire-gem {
+  animation: gemSparklePulse 3.5s ease-in-out infinite 0.7s;
+}
+
+@keyframes ringsGentleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(0.4deg);
+  }
+}
+
+@keyframes gemSparklePulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-lavender .wedding-rings-svg,
+  body.theme-lavender .ring-sparkle-star,
+  body.theme-lavender .ring-solitaire-gem {
+    animation: none !important;
+  }
+}
+
+body.theme-lavender .countdown-heading {
+  font-family: var(--font-serif-primary, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.35rem, 4.2vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #3C234E;
+  margin: 0 0 clamp(6px, 1.4vh, 10px);
+  line-height: 1.25;
+}
+
+body.theme-lavender .countdown-scripture {
+  margin: 0 auto clamp(10px, 1.8vh, 16px);
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+body.theme-lavender .scripture-verse {
+  font-family: var(--font-serif-secondary, 'Cinzel Decorative', 'Playfair Display', Georgia, serif);
+  font-style: italic;
+  font-size: clamp(0.85rem, 2.4vw, 1.05rem);
+  color: #553E65;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+}
+
+body.theme-lavender .scripture-cite {
+  font-family: var(--font-sans);
+  font-size: clamp(0.68rem, 1.8vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #85679E;
+  margin-top: 2px;
+}
+
+body.theme-lavender .countdown-header-block .countdown-message-divider {
+  margin-top: clamp(8px, 1.6vh, 14px);
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   PHOTO GALLERY: SIMPLIFIED NAME-ONLY CAPTIONS (LAVENDER THEME)
+   -------------------------------------------------------------------------- */
+body.theme-lavender .gallery-caption-bar {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  background: linear-gradient(to top, rgba(35, 16, 46, 0.84) 0%, rgba(35, 16, 46, 0.45) 60%, transparent 100%);
+  color: #FFFDF8;
+  padding: clamp(24px, 5vh, 36px) 14px clamp(10px, 1.8vh, 16px);
+  text-align: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+body.theme-lavender .gallery-caption-bar p {
+  margin: 0;
+  font-family: var(--font-serif-primary, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.05rem, 2.8vw, 1.28rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #FFFDF8;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Lightbox: Clean empty caption hiding */
+.lightbox-preview-caption:empty {
+  display: none !important;
+}
+
+

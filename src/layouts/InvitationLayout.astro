@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import '../styles/animations.css';
+import '../styles/invitation.css';
+import AmbientConfetti from '../components/AmbientConfetti.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+}
+
+const { title, description, image = "/wedding.invitation/assets/couple/og-preview.jpg" } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    
+    <!-- Open Graph for WhatsApp & Social Sharing -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={image} />
+    <meta name="theme-color" content="#EEE5F8" />
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>" />
+  </head>
+  <body class="theme-lavender">
+    <!-- Continuous Floating Ambient Confetti (Active after Ribbon Opening) -->
+    <AmbientConfetti />
+    <!-- Single Persistent Wedding Background Music Audio Element -->
+    <audio 
+      id="wedding-bgm-audio" 
+      src="/wedding.invitation/audio/jony-sunny-new-bgm.mp3" 
+      preload="auto" 
+      loop 
+      playsinline
+    ></audio>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,87 @@
+---
+interface Props {
+  weddingDate: string;
+  formattedDate: string;
+  venue: string;
+  address: string;
+}
+
+const { weddingDate, formattedDate, venue, address } = Astro.props;
+---
+
+<section id="scratch-reveal-section" class="scratch-section-fullbleed reveal-on-scroll">
+  <!-- Scalable Vector Heart Definition for Responsive Clipping -->
+  <svg width="0" height="0" style="position: absolute; pointer-events: none;" aria-hidden="true">
+    <defs>
+      <clipPath id="svg-heart-clip" clipPathUnits="objectBoundingBox">
+        <path d="M 0.5,0.16 C 0.5,0.05 0.35,0 0.24,0 C 0.1,0 0,0.12 0,0.28 C 0,0.52 0.33,0.74 0.5,0.98 C 0.67,0.74 1,0.52 1,0.28 C 1,0.12 0.9,0 0.76,0 C 0.65,0 0.5,0.05 0.5,0.16 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- Dedicated Lavender 4-Corner Artwork Layer with Inverted Floral Composition -->
+  <div class="lavender-section-decor decor-comp-scratch" aria-hidden="true">
+    <div class="lavender-corner-item lavender-corner-tl"></div>
+    <div class="lavender-corner-item lavender-corner-tr"></div>
+    <div class="lavender-corner-item lavender-corner-bl"></div>
+    <div class="lavender-corner-item lavender-corner-br"></div>
+  </div>
+
+  <!-- Perimeter Luxury Double Border Inset -->
+  <div class="invitation-page-border" aria-hidden="true">
+    <div class="invitation-page-inner-border"></div>
+  </div>
+  <div class="invitation-corner-ornaments" aria-hidden="true">
+    <span class="corner-ornament corner-top-left">❦</span>
+    <span class="corner-ornament corner-top-right">❦</span>
+    <span class="corner-ornament corner-bottom-left">❦</span>
+    <span class="corner-ornament corner-bottom-right">❦</span>
+  </div>
+
+  <!-- Ambient Backdrop Glow & Botanical Flourishes -->
+  <div class="scratch-ambient-backdrop" aria-hidden="true">
+    <div class="scratch-glow-radial"></div>
+    <div class="scratch-botanical-accent scratch-accent-left"></div>
+    <div class="scratch-botanical-accent scratch-accent-right"></div>
+  </div>
+
+  <div class="scratch-section-header">
+    <h2 class="section-title">Scratch to Reveal</h2>
+    <div class="botanical-divider">
+      <span class="botanical-divider-icon">❦</span>
+    </div>
+  </div>
+
+  <div class="scratch-card-wrapper">
+    <!-- Paper Confetti Celebration Canvas (One-time burst upon reveal) -->
+    <canvas id="scratch-confetti-canvas" class="scratch-confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Responsive Heart-shaped Card Container (Luxury Lavender Silk Finish) -->
+    <div id="scratch-card-container" class="scratch-card-container" data-revealed="false">
+      
+      <!-- 1. UNDERNEATH: Revealed Heart Card -->
+      <div class="scratch-underneath-card" aria-live="polite">
+        <div class="scratch-heart-shape">
+          <div class="scratch-inner-typography">
+            <span class="scratch-tagline">SAVE THE DATE</span>
+            <div class="scratch-date-highlight">
+              <span class="scratch-day-num">29</span>
+              <span class="scratch-month-year">December 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. TOP: HTML5 Canvas Scratch Coating (Luxury Lavender Silk Surface) -->
+      <canvas 
+        id="scratch-canvas" 
+        class="scratch-canvas-overlay"
+        aria-label="Interactive scratchable lavender silk heart surface"
+      ></canvas>
+
+      <!-- 3. Subtle Silk Sheen Across Unopened Heart Surface -->
+      <div class="scratch-silk-sheen scratch-foil-shimmer" aria-hidden="true"></div>
+    </div>
+
+  </div>
+</section>

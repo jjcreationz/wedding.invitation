@@ -1,0 +1,84 @@
+{
+  "slug": "jony-and-sunny",
+  "couple": {
+    "groom": {
+      "firstName": "Jony",
+      "fullName": "Jony",
+      "title": "The Groom",
+      "bio": "Son of their loving families",
+      "photo": "/wedding.invitation/assets/couple/groom-navy-sherwani.jpg"
+    },
+    "bride": {
+      "firstName": "Sunny",
+      "fullName": "Sunny",
+      "title": "The Bride",
+      "bio": "Daughter of their loving families",
+      "photo": "/wedding.invitation/assets/couple/bride-lavender-gown.jpg"
+    }
+  },
+  "monogram": "J & S",
+  "weddingDate": "2026-12-29T16:00:00+05:30",
+  "formattedDate": "Tuesday, 29 December 2026",
+  "weddingYear": "2026",
+  "destination": "Sanathnagar, Hyderabad",
+  "venue": "Baptist Church Sanathnagar",
+  "address": "Bungalow no 17, Street No 3, Czech Colony, Sanath Nagar, Hyderabad, Telangana 500018",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Baptist+Church+Sanathnagar+Bungalow+no+17+Street+No+3+Czech+Colony+Sanath+Nagar+Hyderabad+500018",
+  "welcomeMessage": "Together with their families, cordially invite you to celebrate their wedding",
+  "events": [
+    {
+      "id": "wedding-ceremony",
+      "name": "THE WEDDING CEREMONY",
+      "title": "THE WEDDING CEREMONY",
+      "date": "Tuesday, 29 December 2026",
+      "time": "4:00 PM",
+      "venue": "Baptist Church Sanathnagar",
+      "address": "Bungalow no 17, Street No 3, Czech Colony, Sanath Nagar, Hyderabad, Telangana 500018",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Baptist+Church+Sanathnagar+Bungalow+no+17+Street+No+3+Czech+Colony+Sanath+Nagar+Hyderabad+500018",
+      "description": "With joyful hearts, we invite you to witness our sacred vows and covenant of marriage in holy matrimony.",
+      "badge": "Holy Matrimony",
+      "isConfirmed": true
+    },
+    {
+      "id": "reception-dinner",
+      "name": "RECEPTION & DINNER",
+      "title": "RECEPTION & DINNER",
+      "date": "Tuesday, 29 December 2026",
+      "time": "Immediately after the wedding ceremony",
+      "venue": "9 CONVENTION HALL",
+      "address": "9 Convention Hall, Near Bharat Nagar Flyover, Nissan Showroom Lane, Fatehbagh, Erragadda, Hyderabad – 500018",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=9+Convention+Hall%2C+Near+Bharat+Nagar+Flyover%2C+Nissan+Showroom+Lane%2C+Fatehbagh%2C+Erragadda%2C+Hyderabad+500018",
+      "description": "An evening of celebration, joyful fellowship, and dinner following the wedding ceremony.",
+      "badge": "Celebration & Dinner",
+      "isConfirmed": true
+    }
+  ],
+  "gallery": [
+    {
+      "url": "/wedding.invitation/assets/couple/groom-navy-sherwani.jpg",
+      "title": "Jony",
+      "caption": "",
+      "alt": "Jony"
+    },
+    {
+      "url": "/wedding.invitation/assets/couple/bride-lavender-gown.jpg",
+      "title": "Sunny",
+      "caption": "",
+      "alt": "Sunny"
+    }
+  ],
+  "music": {
+    "title": "Wedding Background Music",
+    "src": "/wedding.invitation/audio/jony-sunny-new-bgm.mp3"
+  },
+  "closing": {
+    "heading": "With Love & Blessings",
+    "message": "Your presence, prayers and warm wishes are the greatest gift as we begin this new chapter of our lives together.",
+    "signature": "Forever & Always,",
+    "hosts": "The Families of Jony & Sunny"
+  },
+  "languages": [
+    { "code": "en", "label": "EN", "name": "English" },
+    { "code": "it", "label": "IT", "name": "Italiano" }
+  ]
+}
