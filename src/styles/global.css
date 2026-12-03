@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Lato:wght@300;400;700&display=swap');
 
 :root {
@@ -6,26 +7,29 @@
   --font-sans: 'Lato', system-ui, -apple-system, sans-serif;
   --font-script: 'Great Vibes', cursive;
 
-  /* Mediterranean Watercolor Palette */
-  --bg-paper: #F8F3EA;
+  /* Dusty Rose, Ivory & Champagne Gold Palette */
+  --bg-paper: #F8F2E9;
   --bg-ivory: #FFFDF8;
-  --bg-panel: rgba(255, 253, 248, 0.94);
-  --color-blush: #E9C7C3;
-  --color-rose: #B87E80;
-  --color-water-blue: #829EBA;
-  --color-ocean: #456D89;
-  --color-sage: #89927D;
-  --color-sage-light: #EBF0E9;
-  --color-forest: #243C32;
-  --color-champagne: #C7A77B;
-  --color-champagne-light: #E8D8C3;
-  --color-text: #51463F;
-  --color-text-muted: #7A7068;
-  --color-border-subtle: rgba(199, 167, 123, 0.35);
+  --bg-panel: rgba(255, 253, 248, 0.96);
 
-  --shadow-soft: 0 4px 20px rgba(81, 70, 63, 0.08);
-  --shadow-float: 0 12px 36px rgba(81, 70, 63, 0.12);
-  --shadow-gold: 0 4px 18px rgba(199, 167, 123, 0.25);
+  --color-blush: #E8C9C5;
+  --color-rose: #C58D96;
+  --color-water-blue: #B8C5C2;
+  --color-ocean: #657765;
+  --color-sage: #84917D;
+  --color-sage-light: #EDF0E9;
+  --color-forest: #394C3D;
+
+  --color-champagne: #C5A56D;
+  --color-champagne-light: #E8D8B8;
+
+  --color-text: #51443F;
+  --color-text-muted: #81736B;
+  --color-border-subtle: rgba(197, 165, 109, 0.38);
+
+  --shadow-soft: 0 4px 20px rgba(81, 68, 63, 0.08);
+  --shadow-float: 0 12px 36px rgba(81, 68, 63, 0.12);
+  --shadow-gold: 0 4px 18px rgba(197, 165, 109, 0.25);
 
   --radius-sm: 6px;
   --radius-md: 14px;
@@ -67,9 +71,9 @@ body {
   overflow-x: clip;
   touch-action: auto;
   overscroll-behavior-y: auto;
-  background-image: 
-    radial-gradient(circle at 10% 20%, rgba(233, 199, 195, 0.15) 0%, transparent 40%),
-    radial-gradient(circle at 90% 80%, rgba(130, 158, 186, 0.12) 0%, transparent 45%);
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(197, 141, 150, 0.13) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(132, 145, 125, 0.12) 0%, transparent 45%);
 }
 
 html.scroll-locked,
@@ -105,7 +109,7 @@ body.scroll-locked {
   content: '';
   position: absolute;
   inset: 5px;
-  border: 1px solid rgba(199, 167, 123, 0.25);
+  border: 1px solid rgba(197, 165, 109, 0.25);
   border-radius: calc(var(--radius-md) - 4px);
   pointer-events: none;
 }
@@ -120,6 +124,7 @@ body.scroll-locked {
   width: 100%;
   max-width: 200px;
 }
+
 .botanical-divider::before,
 .botanical-divider::after {
   content: '';
@@ -127,6 +132,7 @@ body.scroll-locked {
   height: 1px;
   background: linear-gradient(to right, transparent, var(--color-champagne), transparent);
 }
+
 .botanical-divider-icon {
   color: var(--color-champagne);
   font-size: 13px;
@@ -159,14 +165,14 @@ body.scroll-locked {
 @media (hover: hover) and (pointer: fine) {
   .btn-champagne:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(199, 167, 123, 0.4);
-    background: linear-gradient(135deg, #DFCAAC, #C7A77B);
+    box-shadow: 0 6px 20px rgba(197, 165, 109, 0.4);
+    background: linear-gradient(135deg, #DFCAAC, #C5A56D);
   }
 }
 
 .btn-champagne:active {
   transform: scale(0.96);
-  box-shadow: 0 2px 8px rgba(199, 167, 123, 0.3);
+  box-shadow: 0 2px 8px rgba(197, 165, 109, 0.3);
 }
 
 @media (prefers-reduced-motion: reduce) {
