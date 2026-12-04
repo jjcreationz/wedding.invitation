@@ -5490,3 +5490,14 @@ body.theme-lavender .scratch-mini-divider {
   color: #C5A15B !important;
 }
 
+/* ROYAL NAVY & CHAMPAGNE — CEREMONY INVITATION CARD */
+body.theme-lavender #ceremony-section .page-invitation-card.reception-card.stationery-panel {
+  background-color: #F8F3E9 !important;
+  background-image: linear-gradient(
+    145deg,
+    #FFFCF5 0%,
+    #F8F3E9 55%,
+    #E8EDF2 100%
+  ) !important;
+  border-color: rgba(197, 165, 109, 0.65) !important;
+}
