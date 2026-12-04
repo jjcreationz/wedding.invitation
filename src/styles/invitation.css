@@ -5520,3 +5520,16 @@ body.theme-lavender .scratch-month-year {
 body.theme-lavender .scratch-mini-divider {
   color: #C5A15B !important;
 }
+
+/* Opening ribbon screen: cream background like the N&J cards */
+body.theme-lavender .ribbon-opening-overlay {
+  background: radial-gradient(circle at 50% 40%, #FFFCF5 0%, #F8F3E9 60%, #EFE6D2 100%) !important;
+}
+
+body.theme-lavender .ribbon-opening-overlay .ribbon-ambient-backdrop {
+  background: transparent !important;
+}
+
+body.theme-lavender .ribbon-opening-overlay .ribbon-bg-vignette {
+  background: radial-gradient(ellipse at center, rgba(248, 243, 233, 0) 55%, rgba(197, 165, 109, 0.18) 100%) !important;
+}
