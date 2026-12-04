@@ -2696,14 +2696,19 @@ body.theme-lavender .invite-section:not(.hero-section-fullbleed):not(.scratch-se
   margin-inline: 0 !important;
 }
 
-/* SECTION 1: MAIN INVITATION COVER (Exact Match to Approved Reference) */
+/* SECTION 1: MAIN INVITATION COVER (Royal Navy & Champagne) */
 body.theme-lavender #invitation-cover {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #EEE5F8;
-  background-image: radial-gradient(circle at 50% 50%, #FAF7FE 0%, #EFE7F8 55%, #DDCBF1 100%);
+  background-color: #F8F3E9;
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    #FFFCF5 0%,
+    #F8F3E9 55%,
+    #E8EDF2 100%
+  );
   padding: clamp(24px, 4vh, 48px) 16px;
   position: relative;
   overflow: hidden;
@@ -3227,8 +3232,13 @@ body.theme-lavender #scratch-reveal-section {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: #EEE5F8;
-  background-image: radial-gradient(circle at 50% 48%, #F7F2FE 0%, #EEE5F8 55%, #D8C4EC 100%);
+  background-color: #F8F3E9;
+  background-image: radial-gradient(
+    circle at 50% 48%,
+    #FFFCF5 0%,
+    #F8F3E9 55%,
+    #E8EDF2 100%
+  );
   padding: clamp(48px, 8vh, 88px) 16px;
   border-top: 1px solid rgba(197, 165, 109, 0.3);
 }
@@ -3323,9 +3333,13 @@ body.theme-lavender #save-the-date-btn:active {
 
 /* SECTION 3: COUNTDOWN */
 body.theme-lavender #countdown-section {
-  background-color: #EEE5F8;
-  background-image: 
-    radial-gradient(circle at 50% 50%, #FAF6FE 0%, #EFE5F9 55%, #DEC8F0 100%);
+  background-color: #F8F3E9;
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    #FFFCF5 0%,
+    #F8F3E9 55%,
+    #E8EDF2 100%
+  );
   padding: clamp(52px, 9vh, 92px) 16px;
   border: none !important;
   position: relative;
@@ -3525,7 +3539,7 @@ body.theme-lavender .countdown-message-divider .divider-flourish {
 }
 
 /* ==========================================================================
-   NEW SECTION: WEDDING SCHEDULE (Dedicated Lavender Invitation Page)
+   NEW SECTION: WEDDING SCHEDULE (Royal Navy & Champagne)
    ========================================================================== */
 body.theme-lavender #wedding-schedule-section {
   min-height: 100vh;
@@ -3534,9 +3548,13 @@ body.theme-lavender #wedding-schedule-section {
   flex-direction: column;
   justify-content: center;
   box-sizing: border-box;
-  background-color: #EEE5F8;
-  background-image: 
-    radial-gradient(circle at 50% 30%, #FAF6FE 0%, #EFE5F9 55%, #DEC8F0 100%);
+  background-color: #F8F3E9;
+  background-image: radial-gradient(
+    circle at 50% 30%,
+    #FFFCF5 0%,
+    #F8F3E9 55%,
+    #E8EDF2 100%
+  );
   padding: clamp(56px, 8vh, 96px) clamp(16px, 4vw, 24px);
   border-top: 1px solid rgba(197, 165, 109, 0.35);
   position: relative;
@@ -3813,8 +3831,13 @@ body.theme-lavender .mockup-event-subtitle {
 
 /* SECTION 5: EVENT SCHEDULE */
 body.theme-lavender #event-schedule {
-  background-color: #EEE5F8;
-  background-image: radial-gradient(circle at 50% 45%, #F7F2FE 0%, #EEE5F8 60%, #DFCEF3 100%);
+  background-color: #F8F3E9;
+  background-image: radial-gradient(
+    circle at 50% 45%,
+    #FFFCF5 0%,
+    #F8F3E9 60%,
+    #E8EDF2 100%
+  );
   padding: clamp(52px, 9vh, 96px) 16px;
   border-top: 1px solid rgba(197, 165, 109, 0.3);
 }
@@ -3877,8 +3900,13 @@ body.theme-lavender .event-directions-btn:active {
 
 /* SECTION 5: PHOTO GALLERY */
 body.theme-lavender #photo-gallery {
-  background-color: #EFE6FA;
-  background-image: radial-gradient(circle at 50% 50%, #F8F3FE 0%, #EEE5F8 60%, #D8C4EC 100%);
+  background-color: #F8F3E9;
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    #FFFCF5 0%,
+    #F8F3E9 60%,
+    #E8EDF2 100%
+  );
   padding: clamp(52px, 9vh, 96px) 16px;
   border-top: 1px solid rgba(197, 165, 109, 0.3);
 }
