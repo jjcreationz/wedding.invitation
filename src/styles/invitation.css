@@ -583,8 +583,8 @@
 }
 
 .ceremony-card {
-  background: radial-gradient(circle at 50% 10%, #FFFDF8 0%, #F9F4EB 100%);
-  border: 1.5px solid rgba(110, 139, 118, 0.35);
+  background: rgba(248, 243, 233, 0.96);
+  border: 1.5px solid rgba(197, 165, 109, 0.5);
 }
 
 .reception-card {
