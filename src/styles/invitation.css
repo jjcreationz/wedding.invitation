@@ -2678,10 +2678,10 @@ body:not(.theme-lavender) .lavender-section-decor {
   display: none !important;
 }
 
-/* Base styling for all invitation sections in Lavender Theme */
+/* Base styling for all invitation sections in Royal Navy & Champagne Theme */
 body.theme-lavender {
-  background-color: #EEE5F8 !important;
-  color: #432C56;
+  background-color: #F8F3E9 !important;
+  color: #172B46;
 }
 
 body.theme-lavender .invitation-page-fullbleed,
@@ -3895,10 +3895,15 @@ body.theme-lavender .gallery-card {
   border-radius: 12px;
 }
 
-/* SECTION 6: CLOSING SECTION (Complete Lavender Redesign - ZERO Green) */
+/* SECTION 6: CLOSING SECTION (Royal Navy & Champagne Theme) */
 body.theme-lavender #closing-section {
-  background-color: #EEE5F8 !important;
-  background-image: radial-gradient(circle at 50% 50%, #FAF7FE 0%, #EEE5F8 55%, #D8C4EC 100%) !important;
+  background-color: #F8F3E9 !important;
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    #FFFCF5 0%,
+    #F8F3E9 55%,
+    #E8EDF2 100%
+  ) !important;
   padding: clamp(60px, 9vh, 100px) 16px clamp(60px, 9vh, 100px);
   border-top: 1px solid rgba(197, 165, 109, 0.3);
   position: relative;
@@ -5000,8 +5005,13 @@ body.theme-lavender #reception-section {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #EEE5F8 !important;
-  background-image: radial-gradient(circle at 50% 50%, #FAF7FE 0%, #EEE5F8 55%, #D8C4EC 100%) !important;
+background-color: #F8F3E9 !important;
+background-image: radial-gradient(
+  circle at 50% 50%,
+  #FFFCF5 0%,
+  #F8F3E9 55%,
+  #E8EDF2 100%
+) !important;
   position: relative;
   overflow: hidden;
   box-sizing: border-box;
