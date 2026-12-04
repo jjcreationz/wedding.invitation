@@ -3848,14 +3848,17 @@ body.theme-lavender #event-schedule .events-container {
   z-index: 10;
 }
 
+/* Ceremony + Reception cards: same cream as the N&J closing card */
 body.theme-lavender .ceremony-card,
 body.theme-lavender .reception-card {
-  background: rgba(248, 243, 254, 0.88) !important;
-  border: 1.5px solid rgba(197, 165, 109, 0.45) !important;
-  box-shadow: 0 16px 36px rgba(95, 65, 120, 0.12), 0 2px 6px rgba(197, 165, 109, 0.15) !important;
-  border-radius: 16px;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(248, 243, 233, 0.96) !important;
+  border: 1.5px solid rgba(197, 165, 109, 0.5) !important;
+  box-shadow:
+    0 20px 54px rgba(115, 85, 141, 0.2),
+    0 4px 16px rgba(197, 165, 109, 0.15) !important;
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 body.theme-lavender .event-badge {
@@ -5516,16 +5519,4 @@ body.theme-lavender .scratch-month-year {
 /* Champagne details */
 body.theme-lavender .scratch-mini-divider {
   color: #C5A15B !important;
-}
-
-/* ROYAL NAVY & CHAMPAGNE — CEREMONY INVITATION CARD */
-body.theme-lavender #ceremony-section .page-invitation-card.reception-card.stationery-panel {
-  background-color: #F8F3E9 !important;
-  background-image: linear-gradient(
-    145deg,
-    #FFFCF5 0%,
-    #F8F3E9 55%,
-    #E8EDF2 100%
-  ) !important;
-  border-color: rgba(197, 165, 109, 0.65) !important;
 }
