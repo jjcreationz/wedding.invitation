@@ -5401,3 +5401,51 @@ body.theme-lavender .gallery-caption-bar p {
 }
 
 
+/* ==========================================================
+   ROYAL NAVY & CHAMPAGNE — GLOBAL SECTION BACKGROUNDS
+   Preserve all existing floral artwork, frames and layouts.
+   ========================================================== */
+
+body.theme-lavender {
+  background-color: #F3F3EF !important;
+}
+
+/* Apply one coordinated background to all invitation slides */
+body.theme-lavender .invite-section,
+body.theme-lavender .invitation-page-fullbleed,
+body.theme-lavender .scratch-section-fullbleed,
+body.theme-lavender #invitation-cover,
+body.theme-lavender #scratch-reveal-section,
+body.theme-lavender #countdown-section,
+body.theme-lavender #event-schedule,
+body.theme-lavender #photo-gallery,
+body.theme-lavender #ceremony-section,
+body.theme-lavender #reception-section,
+body.theme-lavender #closing-section {
+
+  background-color: #F8F6F0 !important;
+
+  background-image: linear-gradient(
+    135deg,
+    #F8F6F0 0%,
+    #F5F5F1 48%,
+    #E8EDF2 100%
+  ) !important;
+}
+
+/* Preserve the existing floral invitation artwork */
+body.theme-lavender #invitation-cover .invitation-full-container {
+  background-image: url('/wedding.invitation/assets/decorations/jony-sunny-lavender-floral-bg.webp') !important;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Preserve existing decorative frames and floral corners */
+body.theme-lavender .lavender-floral-corners,
+body.theme-lavender .lavender-section-decor,
+body.theme-lavender .invitation-page-border,
+body.theme-lavender .invitation-corner-ornaments {
+  /* Existing decoration styles remain untouched */
+}
+
