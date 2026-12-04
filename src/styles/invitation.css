@@ -5449,3 +5449,34 @@ body.theme-lavender .invitation-corner-ornaments {
   /* Existing decoration styles remain untouched */
 }
 
+
+/* ROYAL NAVY & CHAMPAGNE — SCRATCH HEART */
+
+body.theme-lavender .scratch-heart-shape {
+  background: radial-gradient(
+    circle at 50% 35%,
+    #FFFCF4 0%,
+    #F5F0E5 60%,
+    #E5EAF0 100%
+  ) !important;
+
+  filter: drop-shadow(
+    0 14px 28px rgba(23, 43, 70, 0.18)
+  ) !important;
+}
+
+/* Heart date typography */
+body.theme-lavender .scratch-tagline {
+  color: #B18B4A !important;
+}
+
+body.theme-lavender .scratch-day-num,
+body.theme-lavender .scratch-month-year {
+  color: #172B46 !important;
+}
+
+/* Champagne details */
+body.theme-lavender .scratch-mini-divider {
+  color: #C5A15B !important;
+}
+
