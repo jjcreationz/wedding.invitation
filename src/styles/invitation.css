@@ -872,7 +872,7 @@
   .lightbox-close-btn:hover,
   .lightbox-close-btn:focus-visible {
     background: rgba(197, 165, 109, 0.95);
-    color: #2D1A38;
+    color: #172B46;
     transform: scale(1.08);
     border-color: #FFFDF8;
     box-shadow: 0 6px 20px rgba(197, 165, 109, 0.4);
@@ -917,7 +917,7 @@
   .lightbox-nav-btn:hover,
   .lightbox-nav-btn:focus-visible {
     background: rgba(197, 165, 109, 0.95) !important;
-    color: #2D1A38 !important;
+    color: #172B46 !important;
     transform: translateY(-50%) scale(1.08);
     border-color: #FFFDF8 !important;
     box-shadow: 0 6px 20px rgba(197, 165, 109, 0.4);
@@ -1207,11 +1207,11 @@ body.theme-lavender .music-circle-control:active {
 }
 
 body.theme-lavender #music-icon-playing {
-  stroke: #73558D !important;
+  stroke: #172B46 !important;
 }
 
 body.theme-lavender #music-icon-muted {
-  stroke: #55346E !important;
+  stroke: #172B46 !important;
 }
 
 @media (max-width: 768px) {
@@ -2867,7 +2867,7 @@ body.theme-lavender #invitation-cover .invitation-verse-citation {
   font-style: normal;
   font-weight: 600;
   letter-spacing: 0.09em;
-  color: #73558D;
+  color: #172B46;
   text-transform: uppercase;
 }
 
@@ -3104,7 +3104,7 @@ body.theme-lavender #invitation-cover .invitation-scroll-line {
     font-size: clamp(2.9rem, 10.5vw, 4.0rem) !important;
     font-weight: 500 !important;
     line-height: 1.02 !important;
-    color: #2D1A38 !important;
+    color: #172B46 !important;
     letter-spacing: 0.02em !important;
     text-align: center !important;
   }
@@ -3160,7 +3160,7 @@ body.theme-lavender #invitation-cover .invitation-scroll-line {
     font-style: normal !important;
     font-weight: 600 !important;
     letter-spacing: 0.09em !important;
-    color: #73558D !important;
+    color: #172B46 !important;
     text-transform: uppercase !important;
   }
 
@@ -3250,7 +3250,7 @@ body.theme-lavender #scratch-reveal-section .scratch-section-header {
 }
 
 body.theme-lavender .section-title {
-  color: #73558D !important;
+  color: #172B46 !important;
   font-family: var(--font-serif-primary, 'Cinzel', serif);
   letter-spacing: 0.04em;
 }
@@ -3305,11 +3305,11 @@ body.theme-lavender .scratch-tagline {
 
 body.theme-lavender .scratch-day-num,
 body.theme-lavender .scratch-month-year {
-  color: #73558D !important;
+  color: #172B46 !important;
 }
 
 body.theme-lavender #save-the-date-btn {
-  background: linear-gradient(135deg, #73558D 0%, #5E4176 100%) !important;
+  background: linear-gradient(135deg, #172B46 0%, #5E4176 100%) !important;
   color: #FFFDF8 !important;
   border: 1.5px solid #C5A56D !important;
   box-shadow: 0 6px 20px rgba(115, 85, 141, 0.28) !important;
@@ -3320,7 +3320,7 @@ body.theme-lavender #save-the-date-btn {
 
 @media (hover: hover) and (pointer: fine) {
   body.theme-lavender #save-the-date-btn:hover {
-    background: linear-gradient(135deg, #8665A3 0%, #73558D 100%) !important;
+    background: linear-gradient(135deg, #8665A3 0%, #172B46 100%) !important;
     transform: translateY(-2px);
     box-shadow: 0 10px 28px rgba(115, 85, 141, 0.38) !important;
   }
@@ -3363,7 +3363,7 @@ body.theme-lavender .progress-ring-svg .ring-bg {
 }
 
 body.theme-lavender .unit-days #ring-days-meter {
-  stroke: #73558D !important; /* Deep Lavender */
+  stroke: #172B46 !important; /* Deep Lavender */
 }
 
 body.theme-lavender .unit-hours #ring-hours-meter {
@@ -3379,7 +3379,7 @@ body.theme-lavender .unit-seconds #ring-seconds-meter {
 }
 
 body.theme-lavender .countdown-circle-num {
-  color: #73558D !important;
+  color: #172B46 !important;
   font-weight: 600;
 }
 
@@ -3460,7 +3460,7 @@ body.theme-lavender .special-day-title {
   font-size: clamp(1.85rem, 6.2vw, 2.75rem);
   font-style: italic;
   font-weight: 600;
-  color: #2D1A38 !important;
+  color: #172B46 !important;
   margin: 0 0 clamp(8px, 1.8vh, 14px) 0;
   letter-spacing: 0.02em;
   line-height: 1.25;
@@ -3481,7 +3481,7 @@ body.theme-lavender .married-badge {
   font-size: clamp(1.12rem, 3.8vw, 1.48rem);
   font-style: italic;
   font-weight: 600;
-  color: #73558D !important;
+  color: #172B46 !important;
   margin: 0 0 4px 0;
   letter-spacing: 0.03em;
   line-height: 1.3;
@@ -3492,7 +3492,7 @@ body.theme-lavender .married-title {
   font-size: clamp(2.1rem, 7.2vw, 3.2rem);
   font-style: italic;
   font-weight: 700;
-  color: #2D1A38 !important;
+  color: #172B46 !important;
   margin: 0 0 clamp(8px, 1.8vh, 14px) 0;
   letter-spacing: 0.02em;
   line-height: 1.2;
@@ -3576,7 +3576,7 @@ body.theme-lavender .schedule-header-block {
 }
 
 body.theme-lavender .schedule-section-title {
-  color: #432C56 !important;
+  color: #172B46 !important;
   font-size: clamp(1.8rem, 4.2vw, 2.5rem);
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -3585,7 +3585,7 @@ body.theme-lavender .schedule-section-title {
 }
 
 body.theme-lavender .schedule-section-subtitle {
-  color: #73558D !important;
+  color: #172B46 !important;
   font-size: clamp(0.92rem, 1.8vw, 1.08rem);
   font-style: italic;
   max-width: 520px;
@@ -3859,14 +3859,14 @@ body.theme-lavender .reception-card {
 }
 
 body.theme-lavender .event-badge {
-  background: #D8C4EC !important;
-  color: #55346E !important;
+  background: #E8EDF2 !important;
+  color: #172B46 !important;
   border: 1px solid rgba(197, 165, 109, 0.4) !important;
   font-weight: 600;
 }
 
 body.theme-lavender .event-title {
-  color: #73558D !important;
+  color: #172B46 !important;
 }
 
 body.theme-lavender .event-desc {
@@ -3874,7 +3874,7 @@ body.theme-lavender .event-desc {
 }
 
 body.theme-lavender .event-directions-btn {
-  background: linear-gradient(135deg, #73558D 0%, #5E4176 100%) !important;
+  background: linear-gradient(135deg, #172B46 0%, #5E4176 100%) !important;
   color: #FFFDF8 !important;
   border: 1.5px solid rgba(197, 165, 109, 0.6) !important;
   box-shadow: 0 6px 18px rgba(115, 85, 141, 0.25) !important;
@@ -3977,7 +3977,7 @@ body.theme-lavender .closing-heading {
   font-family: var(--font-serif-primary, 'Cinzel', serif);
   font-size: clamp(1.8rem, 3.8vw, 2.6rem);
   font-weight: 500;
-  color: #73558D !important;
+  color: #172B46 !important;
   letter-spacing: 0.04em;
   line-height: 1.2;
   margin: 0 0 4px;
@@ -3998,7 +3998,7 @@ body.theme-lavender .closing-signature-text {
   font-family: var(--font-script, cursive);
   font-size: clamp(2.0rem, 4vw, 2.8rem);
   line-height: 1.1;
-  color: #55346E !important;
+  color: #172B46 !important;
   margin: 0 0 clamp(8px, 1.4vh, 14px);
   text-shadow: none !important;
 }
@@ -4009,7 +4009,7 @@ body.theme-lavender .closing-family-hosts {
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #73558D !important;
+  color: #172B46 !important;
   margin: 0;
   text-shadow: none !important;
 }
@@ -5076,8 +5076,8 @@ body.theme-lavender .page-invitation-card .event-badge {
   text-transform: uppercase;
   border-radius: 20px;
   margin-bottom: 8px;
-  background: #D8C4EC;
-  color: #55346E;
+  background: #E8EDF2;
+  color: #172B46;
   border: 1px solid rgba(197, 165, 109, 0.4);
 }
 
@@ -5085,7 +5085,7 @@ body.theme-lavender .page-invitation-card .event-title {
   font-family: var(--font-serif-primary, 'Cinzel', serif);
   font-size: clamp(1.6rem, 4.2vw, 2.2rem);
   font-weight: 500;
-  color: #73558D;
+  color: #172B46;
   margin: 0 0 6px;
   line-height: 1.2;
 }
@@ -5093,7 +5093,7 @@ body.theme-lavender .page-invitation-card .event-title {
 body.theme-lavender .page-invitation-card .event-description {
   font-family: var(--font-serif-secondary, Georgia, serif);
   font-size: clamp(0.86rem, 2.2vw, 0.98rem);
-  color: #432C56;
+  color: #172B46;
   line-height: 1.55;
   margin: 0 auto clamp(14px, 2.5vh, 22px);
   max-width: 440px;
@@ -5134,23 +5134,23 @@ body.theme-lavender .page-invitation-card .detail-label {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #73558D;
+  color: #172B46;
 }
 
 body.theme-lavender .page-invitation-card .detail-value {
   font-family: var(--font-serif-secondary, Georgia, serif);
   font-size: clamp(0.92rem, 2.2vw, 1.05rem);
-  color: #2D1A38;
+  color: #172B46;
 }
 
 body.theme-lavender .page-invitation-card .time-highlight {
-  color: #55346E;
+  color: #172B46;
   font-weight: 600;
 }
 
 body.theme-lavender .page-invitation-card .detail-sub {
   font-size: 0.8rem;
-  color: #5A4465;
+  color: #526176;
   line-height: 1.4;
   margin-top: 2px;
 }
@@ -5173,10 +5173,10 @@ body.theme-lavender .page-invitation-card .event-directions-btn {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   border-radius: 26px;
-  background: linear-gradient(135deg, #73558D 0%, #55346E 100%);
+  background: linear-gradient(135deg, #172B46 0%, #172B46 100%);
   color: #FFFDF8;
   border: 1.5px solid rgba(197, 165, 109, 0.6);
-  box-shadow: 0 6px 18px rgba(115, 85, 141, 0.25);
+  box-shadow: 0 6px 18px rgba(23, 43, 70, 0.25);
   text-decoration: none;
   cursor: pointer;
   transition: all 0.25s ease;
@@ -5184,7 +5184,7 @@ body.theme-lavender .page-invitation-card .event-directions-btn {
 
 body.theme-lavender .page-invitation-card .event-directions-btn:hover {
   background: linear-gradient(135deg, #C5A56D 0%, #B39155 100%);
-  color: #2D1A38;
+  color: #172B46;
   border-color: #C5A56D;
   box-shadow: 0 8px 24px rgba(197, 165, 109, 0.35);
   transform: translateY(-2px);
@@ -5248,7 +5248,7 @@ body.theme-lavender .countdown-circle-label {
   font-size: clamp(0.55rem, 1.6vw, 0.72rem);
   font-weight: 600;
   letter-spacing: 0.16em;
-  color: #73558D;
+  color: #172B46;
   margin-top: 6px;
 }
 
