@@ -5523,13 +5523,102 @@ body.theme-lavender .scratch-mini-divider {
 
 /* Opening ribbon screen: cream background like the N&J cards */
 body.theme-lavender .ribbon-opening-overlay {
-  background: radial-gradient(circle at 50% 40%, #FFFCF5 0%, #F8F3E9 60%, #EFE6D2 100%) !important;
+  background: #F8F3E9 !important;
 }
 
 body.theme-lavender .ribbon-opening-overlay .ribbon-ambient-backdrop {
-  background: transparent !important;
+  background: radial-gradient(circle at 50% 45%, #FFFCF5 0%, #F8F3E9 55%, #EFE6D2 100%) !important;
 }
 
 body.theme-lavender .ribbon-opening-overlay .ribbon-bg-vignette {
-  background: radial-gradient(ellipse at center, rgba(248, 243, 233, 0) 55%, rgba(197, 165, 109, 0.18) 100%) !important;
+  background: radial-gradient(circle at 50% 50%, transparent 60%, rgba(197, 165, 109, 0.16) 100%) !important;
+}
+
+/* This layer sits on top and is what you actually see as the background */
+body.theme-lavender .ribbon-opening-overlay .ribbon-card-panel {
+  background: radial-gradient(circle at 50% 50%, #FFFCF5 0%, #F8F3E9 55%, #EFE6D2 100%) !important;
+}
+
+body.theme-lavender .ribbon-opening-overlay .ribbon-card-frame {
+  border-color: rgba(197, 165, 109, 0.55) !important;
+}
+
+/* Soft glow shown while the ribbon opens */
+body.theme-lavender .ribbon-opening-overlay .ribbon-light-bloom {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 252, 245, 0.95) 0%, rgba(248, 243, 233, 0.9) 55%, rgba(239, 230, 210, 0.9) 100%) !important;
+}
+
+/* ==========================================================================
+   Opening ribbon: champagne gold ribbon + cream bow (replaces the purple)
+   ========================================================================== */
+
+/* Ribbon bands */
+body.theme-lavender .ribbon-opening-overlay .ribbon-band {
+  box-shadow:
+    0 8px 24px rgba(120, 95, 50, 0.28),
+    inset 0 1px 2px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 2px rgba(138, 106, 52, 0.4);
+}
+
+body.theme-lavender .ribbon-opening-overlay .ribbon-band-horizontal {
+  background: linear-gradient(
+    to bottom,
+    #CDAE70 0%,
+    #EBDDB4 25%,
+    #DCC48A 50%,
+    #C5A56D 75%,
+    #A98847 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.6);
+  border-bottom: 1px solid rgba(138, 106, 52, 0.45);
+}
+
+body.theme-lavender .ribbon-opening-overlay .ribbon-band-vertical {
+  background: linear-gradient(
+    to right,
+    #CDAE70 0%,
+    #EBDDB4 25%,
+    #DCC48A 50%,
+    #C5A56D 75%,
+    #A98847 100%
+  );
+  border-left: 1px solid rgba(255, 255, 255, 0.6);
+  border-right: 1px solid rgba(138, 106, 52, 0.45);
+}
+
+/* Bow loops: cream with gold edges */
+body.theme-lavender .ribbon-opening-overlay .bow-loop {
+  background: radial-gradient(ellipse at 40% 40%, #FFFCF5 0%, #F1E6C9 45%, #D8BF86 100%);
+  box-shadow:
+    0 12px 24px rgba(120, 95, 50, 0.3),
+    inset 0 2px 4px rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(197, 165, 109, 0.7);
+}
+
+body.theme-lavender .ribbon-opening-overlay .bow-loop-fold {
+  background: radial-gradient(ellipse at center, rgba(197, 165, 109, 0.35) 0%, transparent 70%);
+}
+
+/* Bow tails */
+body.theme-lavender .ribbon-opening-overlay .bow-tail {
+  background: linear-gradient(to bottom, #F1E6C9 0%, #DCC48A 70%, #B8955A 100%);
+  box-shadow: 0 10px 20px rgba(120, 95, 50, 0.25);
+  border: 1px solid rgba(197, 165, 109, 0.6);
+}
+
+/* Center seal: deep navy so the gold crest stands out */
+body.theme-lavender .ribbon-opening-overlay .bow-center-seal {
+  background: radial-gradient(circle at 35% 30%, #2A4468 0%, #172B46 60%, #0E1B2E 100%);
+  box-shadow:
+    0 12px 32px rgba(15, 25, 45, 0.45),
+    0 2px 8px rgba(197, 165, 109, 0.4),
+    inset 0 2px 4px rgba(255, 255, 255, 0.2);
+}
+
+body.theme-lavender .ribbon-opening-overlay.phase-1-loosening .bow-center-seal {
+  box-shadow: 0 16px 36px rgba(197, 165, 109, 0.45);
+}
+
+body.theme-lavender .ribbon-opening-overlay .seal-gold-inner-disc {
+  background: radial-gradient(circle at center, rgba(42, 68, 104, 0.35) 0%, rgba(14, 27, 46, 0.75) 100%);
 }
