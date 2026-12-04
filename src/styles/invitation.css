@@ -3951,7 +3951,7 @@ body.theme-lavender .closing-card-container {
 }
 
 body.theme-lavender .closing-stationery-card {
-  background: rgba(246, 240, 254, 0.94);
+  background: rgba(248, 243, 233, 0.96);
   border: 1.5px solid rgba(197, 165, 109, 0.5);
   border-radius: 18px;
   box-shadow: 
@@ -5053,7 +5053,7 @@ body.theme-lavender .page-invitation-card {
   width: 100%;
   max-width: clamp(320px, 88vw, 540px);
   margin: 0 auto;
-  background: rgba(246, 240, 254, 0.94);
+  background: rgba(248, 243, 233, 0.96);
   border: 1.5px solid rgba(197, 165, 109, 0.5);
   border-radius: 18px;
   box-shadow: 
